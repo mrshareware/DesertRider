@@ -1,9 +1,24 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
+<!--
+APPLICATION NAME: Desert Rider
+AUTHOR: Ed S (https://github.com/mrshareware)
+LAST UPDATE: 12/18/2026
+===========================================================================
+Throw a leg over a dual sport motorcycle, crank up the single-cylinder thumper, and see how
+much desert you can conquer before the clock hits zero on each of the three levels.
+No downloads, no loading screens, just pure dusty arcade chaos.
+
+Public Domain
+This is free and unencumbered software released into the public domain.
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any means.
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Desert Rider v1.0</title>
+  <title>Desert Rider v1.1</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -64,7 +79,6 @@
     }
     .pulse-prompt {
       animation: promptPulse 1.6s ease-in-out infinite;
-      transform-origin: center;
     }
     @keyframes promptPulse {
       0%, 100% { opacity: 1; }
@@ -484,25 +498,37 @@
           <line x1="5.5" y1="-66.5" x2="9" y2="-64.5" stroke="#8b95a1" stroke-width="0.9" opacity="0.72" />
         </g>
 
-        <!-- DESERT RIDER Title with 3D Maroon Extrusion -->
+        <!-- DESERT RIDER Title with 3D Maroon Extrusion (shifted up & left) -->
         <g text-anchor="middle" font-family="Impact, 'Arial Black', system-ui, sans-serif" font-weight="900" letter-spacing="3">
-          <text x="334" y="114" font-size="76" fill="#3a0b15">DESERT</text>
-          <text x="330" y="110" font-size="76" fill="#4f121e">DESERT</text>
-          <text x="326" y="106" font-size="76" fill="#691828">DESERT</text>
-          <text x="322" y="103" font-size="76" fill="url(#titleGrad)" stroke="#591722" stroke-width="4" paint-order="stroke">DESERT</text>
+          <text x="292" y="96" font-size="76" fill="#3a0b15">DESERT</text>
+          <text x="288" y="92" font-size="76" fill="#4f121e">DESERT</text>
+          <text x="284" y="88" font-size="76" fill="#691828">DESERT</text>
+          <text x="280" y="85" font-size="76" fill="url(#titleGrad)" stroke="#591722" stroke-width="4" paint-order="stroke">DESERT</text>
 
-          <text x="334" y="185" font-size="76" fill="#3a0b15">RIDER</text>
-          <text x="330" y="181" font-size="76" fill="#4f121e">RIDER</text>
-          <text x="326" y="177" font-size="76" fill="#691828">RIDER</text>
-          <text x="322" y="174" font-size="76" fill="url(#titleGrad)" stroke="#591722" stroke-width="4" paint-order="stroke">RIDER</text>
+          <text x="292" y="167" font-size="76" fill="#3a0b15">RIDER</text>
+          <text x="288" y="163" font-size="76" fill="#4f121e">RIDER</text>
+          <text x="284" y="159" font-size="76" fill="#691828">RIDER</text>
+          <text x="280" y="156" font-size="76" fill="url(#titleGrad)" stroke="#591722" stroke-width="4" paint-order="stroke">RIDER</text>
         </g>
 
-        <!-- Tap / Press [SPACE] to Start Prompt -->
-        <g class="pulse-prompt" transform="translate(322,212)" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13.5" letter-spacing="1.2">
-          <text x="-82" y="5" text-anchor="middle" fill="#fff5e6">TAP /</text>
-          <rect x="-46" y="-12" width="74" height="25" rx="5" fill="#f3f4f6" stroke="#2c333a" stroke-width="2" />
-          <text x="-9" y="5.5" text-anchor="middle" fill="#1a1f24" font-size="12.5">SPACE</text>
-          <text x="72" y="5" text-anchor="middle" fill="#fff5e6">TO START</text>
+        <!-- Version Badge (aligned with shifted RIDER) -->
+        <g transform="translate(390, 134)">
+          <rect x="0" y="0" width="52" height="22" rx="6"
+                fill="rgba(26, 20, 28, 0.88)" stroke="#ffaa00" stroke-width="1.8" />
+          <text id="intro-version-badge" x="26" y="15" text-anchor="middle"
+                font-family="system-ui, -apple-system, sans-serif"
+                font-weight="800" font-size="11.5" letter-spacing="0.5"
+                fill="#ffe066">v1.1</text>
+        </g>
+
+        <!-- Tap / Press [SPACE] to Start Prompt (~20% larger for mobile) -->
+        <g transform="translate(284,188) scale(1.2)">
+          <g class="pulse-prompt" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13.5" letter-spacing="1.2">
+            <text x="-82" y="5" text-anchor="middle" fill="#fff5e6">TAP /</text>
+            <rect x="-46" y="-12" width="74" height="25" rx="5" fill="#f3f4f6" stroke="#2c333a" stroke-width="2" />
+            <text x="-9" y="5.5" text-anchor="middle" fill="#1a1f24" font-size="12.5">SPACE</text>
+            <text x="72" y="5" text-anchor="middle" fill="#fff5e6">TO START</text>
+          </g>
         </g>
 
         <!-- Framed Instructions Block on the Right Side -->
@@ -519,7 +545,7 @@
           <line x1="22" y1="39" x2="212" y2="39" stroke="#ffaa00" stroke-width="1.2" opacity="0.65" />
 
           <g font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#f5efe6">
-            <text x="18" y="61"><tspan font-weight="800" fill="#ffe066">W / Tap</tspan> — Wheelie / Jump (1s)</text>
+            <text x="18" y="61"><tspan font-weight="800" fill="#ffe066">W / Tap</tspan> — Wheelie / Jump</text>
             <text x="18" y="84"><tspan font-weight="800" fill="#ffe066">A / → / ↑</tspan> — Speed up (max 250%)</text>
             <text x="18" y="107"><tspan font-weight="800" fill="#ffe066">S / ← / ↓</tspan> — Slow down (min 50%)</text>
             <text x="18" y="130"><tspan font-weight="800" fill="#ffe066">Space / Esc</tspan> — Pause / Resume</text>
@@ -557,9 +583,17 @@
   </div>
 
   <script>
+    const GAME_VERSION = "v1.1"; // Update version number here
+
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
     const introOverlay = document.getElementById("intro-overlay");
+
+    document.title = `Desert Rider ${GAME_VERSION}`;
+    const introVersionBadge = document.getElementById("intro-version-badge");
+    if (introVersionBadge) {
+      introVersionBadge.textContent = GAME_VERSION;
+    }
 
     const LOGICAL_WIDTH = 800;
     const LOGICAL_HEIGHT = 400;
@@ -593,9 +627,18 @@
     const maxWheelieAngle = -0.58; // ~-33 deg
 
     const crashDuration = 1.45;
+    const CRASH_PENALTY_DURATION = 2.0; // seconds
     const rockGraceDuration = 3.0;
     const ARROYO_MIN_COOLDOWN = 30.0; // At most once every 30 seconds
-    const SESSION_DURATION_SECONDS = 90; // 1:30 countdown session
+    const SESSION_DURATION_SECONDS = 60; // 1:00 countdown per level
+    const TOTAL_LEVELS = 3;
+    const LEVEL_BANNER_DURATION = 2.0; // seconds
+
+    const LEVEL_TERRAIN_SCALE = {
+      1: 0.67, // 33% less (flatter)
+      2: 1.00, // baseline hills
+      3: 1.33  // 33% more (bigger rollers)
+    };
 
     // Horizon obstacle tiers (small rock, tall rock, rattlesnake, arroyo)
     const ROCK_TIERS = {
@@ -647,6 +690,11 @@
     let snakeBuzzCooldown = 0;
     let sessionTimeRemaining = SESSION_DURATION_SECONDS;
 
+    let currentLevel = 1;
+    let levelBannerTimer = 0;
+    let terrainScale = LEVEL_TERRAIN_SCALE[1];
+    let targetTerrainScale = LEVEL_TERRAIN_SCALE[1];
+
     let activeJumpArroyo = null;
     let bikeJumpOffsetY = 0;
 
@@ -656,6 +704,8 @@
     // Game states: "intro" (shown once), "playing", "tumbling", "crashed", "gameover"
     let gameState = "intro";
     let crashTimer = 0;
+    let crashPenaltyTimer = 0;
+    let lastCrashObstacle = null;
     let crashSpinAngle = 0;
     let crashOffsetX = 0;
     let crashOffsetY = 0;
@@ -809,7 +859,6 @@
         if (now - this.lastPopTime < 0.09) return;
         this.lastPopTime = now;
 
-        // Short filtered exhaust crackle/pop on deceleration
         const length = Math.floor(this.ctx.sampleRate * 0.075);
         const buffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
         const data = buffer.getChannelData(0);
@@ -836,7 +885,6 @@
         popGain.connect(this.masterGain);
         noise.start(now);
 
-        // Subtle low-end thump behind the pop
         const thump = this.ctx.createOscillator();
         const thumpGain = this.ctx.createGain();
         thump.type = "triangle";
@@ -1011,7 +1059,14 @@
     function dismissIntroAndStart() {
       if (gameState !== "intro") return;
       audioEngine.unlock();
+      speedMultiplier = 1.0;
+      syncSpeedBonusUi();
       gameState = "playing";
+      currentLevel = 1;
+      levelBannerTimer = LEVEL_BANNER_DURATION;
+      terrainScale = LEVEL_TERRAIN_SCALE[1];
+      targetTerrainScale = LEVEL_TERRAIN_SCALE[1];
+      sessionTimeRemaining = SESSION_DURATION_SECONDS;
       lastTime = performance.now();
       if (introOverlay) {
         introOverlay.classList.add("hidden");
@@ -1028,7 +1083,7 @@
 
     canvas.addEventListener("pointerdown", (event) => {
       audioEngine.unlock();
-      if (gameState === "crashed" || gameState === "gameover") {
+      if (gameState === "gameover") {
         event.preventDefault();
         resetGame();
       }
@@ -1078,7 +1133,7 @@
     bindHoldButton("btn-wheelie", () => {
       if (gameState === "intro") {
         dismissIntroAndStart();
-      } else if (gameState === "crashed" || gameState === "gameover") {
+      } else if (gameState === "gameover") {
         resetGame();
       } else {
         triggerWheelie();
@@ -1090,7 +1145,7 @@
     // =========================================================================
     // DYNAMIC DAY-TO-NIGHT LIGHTING MODULE
     // =========================================================================
-    const LIGHTING_CYCLE_SECONDS = 45;
+    const LIGHTING_CYCLE_SECONDS = 64.3; // ~30% slower day-to-night cycle
 
     const LIGHTING_KEYFRAMES = [
       {
@@ -1411,7 +1466,7 @@
     function getTerrainHeight(worldX) {
       const hill1 = Math.sin(worldX * 0.004) * 28;
       const hill2 = Math.sin(worldX * 0.011) * 10;
-      return baseGroundY + hill1 + hill2;
+      return baseGroundY + (hill1 + hill2) * terrainScale;
     }
 
     function resetGame() {
@@ -1429,11 +1484,17 @@
       arroyoCooldown = 0;
       snakeBuzzCooldown = 0;
       sessionTimeRemaining = SESSION_DURATION_SECONDS;
+      currentLevel = 1;
+      levelBannerTimer = LEVEL_BANNER_DURATION;
+      terrainScale = LEVEL_TERRAIN_SCALE[1];
+      targetTerrainScale = LEVEL_TERRAIN_SCALE[1];
       activeJumpArroyo = null;
       bikeJumpOffsetY = 0;
       scorePopups = [];
       gameState = "playing";
       crashTimer = 0;
+      crashPenaltyTimer = 0;
+      lastCrashObstacle = null;
       crashSpinAngle = 0;
       crashOffsetX = 0;
       crashOffsetY = 0;
@@ -1443,6 +1504,31 @@
       skulls = [];
       scenicTimer = 2.0;
       lastTime = performance.now();
+    }
+
+    function recoverFromCrashPenalty() {
+      if (lastCrashObstacle) {
+        const safeWorldX = lastCrashObstacle.worldX + lastCrashObstacle.width / 2 + rearWheelX + 28;
+        if (safeWorldX > scrollOffset + bikeScreenX) {
+          scrollOffset = safeWorldX - bikeScreenX;
+        }
+        lastCrashObstacle.cleared = true;
+      }
+
+      speedMultiplier = minSpeedMultiplier; // 50%
+      syncSpeedBonusUi();
+
+      wheelieTimer = 0;
+      wheelieAngle = 0;
+      activeJumpArroyo = null;
+      bikeJumpOffsetY = 0;
+      crashTimer = 0;
+      crashPenaltyTimer = 0;
+      crashSpinAngle = 0;
+      crashOffsetX = 0;
+      crashOffsetY = 0;
+      lastCrashObstacle = null;
+      gameState = "playing";
     }
 
     function spawnCloudAndSkull() {
@@ -1490,12 +1576,19 @@
       const lookAheadWorldX = scrollOffset + LOGICAL_WIDTH + 400;
       while (nextObstacleWorldX < lookAheadWorldX) {
         let tierKey;
-        if (arroyoCooldown <= 0 && Math.random() < 0.22) {
-          tierKey = "arroyo";
-          arroyoCooldown = ARROYO_MIN_COOLDOWN;
+        if (currentLevel === 1) {
+          // Level 1: tall rocks only
+          tierKey = "tall";
         } else {
-          const roll = Math.random();
-          tierKey = roll < 0.38 ? "small" : roll < 0.72 ? "tall" : "rattlesnake";
+          // Levels 2 & 3: small rocks, tall rocks, rattlesnakes, and arroyos
+          const arroyoChance = currentLevel === 2 ? 0.18 : 0.25;
+          if (arroyoCooldown <= 0 && Math.random() < arroyoChance) {
+            tierKey = "arroyo";
+            arroyoCooldown = ARROYO_MIN_COOLDOWN;
+          } else {
+            const roll = Math.random();
+            tierKey = roll < 0.35 ? "small" : roll < 0.70 ? "tall" : "rattlesnake";
+          }
         }
 
         const tier = ROCK_TIERS[tierKey];
@@ -1534,7 +1627,7 @@
         return;
       }
 
-      if ((event.code === "KeyR" || event.code === "Enter") && (gameState === "crashed" || gameState === "gameover")) {
+      if ((event.code === "KeyR" || event.code === "Enter") && gameState === "gameover") {
         resetGame();
         return;
       }
@@ -1629,13 +1722,15 @@
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
+      // Upper-left: level + countdown timer
       ctx.fillStyle = "rgba(26, 31, 36, 0.58)";
       ctx.beginPath();
-      ctx.roundRect(16, 16, 86, 32, 8);
+      ctx.roundRect(16, 16, 128, 32, 8);
       ctx.fill();
       ctx.fillStyle = isLowTime ? "#ff6b6b" : "#ffe066";
-      ctx.fillText(formatTimer(sessionTimeRemaining), 59, 32);
+      ctx.fillText(`L${currentLevel} • ${formatTimer(sessionTimeRemaining)}`, 80, 32);
 
+      // Upper-right: Score pill
       ctx.fillStyle = "rgba(26, 31, 36, 0.55)";
       ctx.beginPath();
       ctx.roundRect(LOGICAL_WIDTH - 256, 16, 104, 32, 8);
@@ -1643,6 +1738,7 @@
       ctx.fillStyle = "#ffe066";
       ctx.fillText(`Score: ${score}`, LOGICAL_WIDTH - 204, 32);
 
+      // Upper-right: Speed pill
       const speedPillWidth = isBonusSpeed ? 136 : 112;
       const speedPillX = LOGICAL_WIDTH - speedPillWidth - 16;
       ctx.fillStyle = "rgba(26, 31, 36, 0.55)";
@@ -1656,6 +1752,7 @@
         32
       );
 
+      // Far right directly underneath Speed pill: SFX ON / MUTED toggle
       const sfxWidth = 82;
       const sfxX = LOGICAL_WIDTH - sfxWidth - 16;
       ctx.fillStyle = "rgba(26, 31, 36, 0.58)";
@@ -2251,6 +2348,7 @@
     function drawTerrain() {
       const cur = lightingState.current;
 
+      // Build terrain silhouette once for fill, clipping, and rim stroke
       ctx.beginPath();
       ctx.moveTo(0, LOGICAL_HEIGHT);
       for (let x = 0; x <= LOGICAL_WIDTH; x += 2) {
@@ -2260,38 +2358,102 @@
       ctx.lineTo(LOGICAL_WIDTH, LOGICAL_HEIGHT);
       ctx.closePath();
 
-      const sandGrad = ctx.createLinearGradient(0, baseGroundY - 35, 0, LOGICAL_HEIGHT);
-      sandGrad.addColorStop(0, "#f09d12");
-      sandGrad.addColorStop(0.55, "#de8404");
-      sandGrad.addColorStop(1, "#b56300");
+      // Base warm-to-deep-ochre desert gradient
+      const sandGrad = ctx.createLinearGradient(0, baseGroundY - 45, 0, LOGICAL_HEIGHT);
+      sandGrad.addColorStop(0.0, "#f5ab1d");
+      sandGrad.addColorStop(0.32, "#df8708");
+      sandGrad.addColorStop(0.72, "#a85602");
+      sandGrad.addColorStop(1.0, "#663102");
       ctx.fillStyle = sandGrad;
       ctx.fill();
 
       ctx.save();
+      ctx.clip();
+
+      // Apply day/night lighting tint inside the terrain
+      ctx.save();
       ctx.globalCompositeOperation = "multiply";
-      ctx.fillStyle = rgbToCss(cur.groundTint, 0.72);
-      ctx.fill();
+      ctx.fillStyle = rgbToCss(cur.groundTint, 0.76);
+      ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
       ctx.restore();
 
-      const bandSpecs = [
-        { depth: 24, amp: 7, freq: 0.012, alpha: 0.16, color: "#ffd166" },
-        { depth: 56, amp: 9, freq: 0.009, alpha: 0.18, color: "#8c4800" }
+      // Layered dune terraces with paired shadow & sunlit crest edges
+      const terraces = [
+        { depth: 18, amp: 8,  freq: 0.011, phase: 0.4, shadow: "rgba(58, 24, 2, 0.34)",  crest: "rgba(255, 224, 130, 0.24)", lw: 5 },
+        { depth: 42, amp: 11, freq: 0.008, phase: 1.9, shadow: "rgba(44, 17, 1, 0.40)",  crest: "rgba(255, 200, 102, 0.16)", lw: 7 },
+        { depth: 72, amp: 13, freq: 0.006, phase: 3.3, shadow: "rgba(28, 10, 1, 0.46)",  crest: "rgba(240, 165, 68, 0.11)",  lw: 9 }
       ];
-      for (const b of bandSpecs) {
+
+      for (const tr of terraces) {
         ctx.beginPath();
         for (let x = 0; x <= LOGICAL_WIDTH; x += 4) {
           const wx = x + scrollOffset;
-          const y = getTerrainHeight(wx) + b.depth + Math.sin(wx * b.freq) * b.amp;
+          const y = getTerrainHeight(wx) + tr.depth + Math.sin(wx * tr.freq + tr.phase) * tr.amp;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = b.color;
-        ctx.globalAlpha = b.alpha;
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = tr.shadow;
+        ctx.lineWidth = tr.lw;
+        ctx.stroke();
+
+        ctx.beginPath();
+        for (let x = 0; x <= LOGICAL_WIDTH; x += 4) {
+          const wx = x + scrollOffset;
+          const y = getTerrainHeight(wx) + tr.depth - tr.lw * 0.45 + Math.sin(wx * tr.freq + tr.phase) * tr.amp;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = tr.crest;
+        ctx.lineWidth = 1.6;
         ctx.stroke();
       }
-      ctx.globalAlpha = 1;
 
+      // World-locked wind ripples and grit (no swimming/jitter)
+      const rippleStep = 28;
+      const startRipple = Math.floor((scrollOffset - 40) / rippleStep);
+      const endRipple = Math.ceil((scrollOffset + LOGICAL_WIDTH + 40) / rippleStep);
+
+      ctx.lineCap = "round";
+      for (let i = startRipple; i <= endRipple; i++) {
+        const r1 = seededRandom(i * 13.7 + 2.1);
+        const r2 = seededRandom(i * 29.3 + 5.7);
+        const r3 = seededRandom(i * 47.9 + 9.3);
+
+        const wx = i * rippleStep + (r1 - 0.5) * 18;
+        const sx = wx - scrollOffset;
+        const surfaceY = getTerrainHeight(wx);
+        const y = surfaceY + 12 + r2 * (LOGICAL_HEIGHT - surfaceY - 16);
+        const len = 14 + r3 * 22;
+
+        ctx.strokeStyle = i % 2 === 0 ? "rgba(42, 16, 2, 0.24)" : "rgba(255, 226, 150, 0.14)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(sx, y);
+        ctx.quadraticCurveTo(sx + len * 0.5, y - 1.8, sx + len, y);
+        ctx.stroke();
+
+        if (r3 > 0.72) {
+          ctx.fillStyle = "rgba(32, 12, 1, 0.34)";
+          ctx.beginPath();
+          ctx.ellipse(sx + len * 0.6, y + 4, 2.2, 1.2, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Subtle backlit horizon rim so the bike and obstacles stay readable
+      ctx.beginPath();
+      for (let x = 0; x <= LOGICAL_WIDTH; x += 2) {
+        const y = getTerrainHeight(x + scrollOffset) + 2;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(255, 222, 138, 0.28)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.restore();
+
+      // Crisp horizon edge
       ctx.beginPath();
       for (let x = 0; x <= LOGICAL_WIDTH; x += 2) {
         const y = getTerrainHeight(x + scrollOffset);
@@ -2639,6 +2801,7 @@
               audioEngine.playJump();
             } else {
               obs.hit = true;
+              lastCrashObstacle = obs;
               activeJumpArroyo = null;
               bikeJumpOffsetY = 0;
               gameState = "tumbling";
@@ -2662,6 +2825,7 @@
         if (frontWheelWorldX >= obsLeft && frontWheelWorldX <= obsRight) {
           if (currentLift < obs.requiredAngle) {
             obs.hit = true;
+            lastCrashObstacle = obs;
             gameState = "tumbling";
             crashTimer = 0;
             audioEngine.playCrash();
@@ -2704,7 +2868,34 @@
 
       ctx.fillStyle = "#ffffff";
       ctx.font = "600 18px system-ui, sans-serif";
-      ctx.fillText(`Final Score: ${score}  •  Tap or Press R to Restart`, LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2 + 30);
+      ctx.fillText(
+        `50% Speed Penalty  •  Resuming in ${crashPenaltyTimer.toFixed(1)}s`,
+        LOGICAL_WIDTH / 2,
+        LOGICAL_HEIGHT / 2 + 30
+      );
+    }
+
+    function drawLevelOverlay() {
+      if (gameState !== "playing" || paused || levelBannerTimer <= 0) return;
+
+      const fade = Math.min(1, levelBannerTimer / 0.4);
+      ctx.save();
+      ctx.globalAlpha = fade;
+
+      ctx.fillStyle = "rgba(0, 0, 0, 0.38)";
+      ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+
+      ctx.fillStyle = "#ffe066";
+      ctx.strokeStyle = "#3a0b15";
+      ctx.lineWidth = 4;
+      ctx.font = "800 54px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const label = `LEVEL ${currentLevel}`;
+      ctx.strokeText(label, LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2);
+      ctx.fillText(label, LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2);
+
+      ctx.restore();
     }
 
     function drawGameOverScreen() {
@@ -2807,6 +2998,20 @@
       ctx.strokeText("RIDER", 322, 174);
       ctx.fillText("RIDER", 322, 174);
 
+      // Version Badge matching intro screen
+      ctx.fillStyle = "rgba(26, 20, 28, 0.88)";
+      ctx.strokeStyle = "#ffaa00";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(432, 152, 52, 22, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffe066";
+      ctx.font = "800 11.5px system-ui, -apple-system, sans-serif";
+      ctx.textBaseline = "middle";
+      ctx.fillText(GAME_VERSION, 458, 163);
+
       ctx.fillStyle = "rgba(26, 20, 28, 0.88)";
       ctx.strokeStyle = "#ffaa00";
       ctx.lineWidth = 2.5;
@@ -2860,6 +3065,7 @@
       drawHud();
       drawPauseOverlay();
       drawCrashOverlay();
+      drawLevelOverlay();
     }
 
     function loop(now) {
@@ -2868,19 +3074,41 @@
 
       audioEngine.updateEngine(gameState === "playing" && !paused, speedMultiplier);
 
-      if (gameState !== "intro" && gameState !== "crashed" && gameState !== "gameover" && !paused) {
+      if (gameState !== "intro" && gameState !== "gameover" && !paused) {
         updateLighting(dt);
-      }
+        terrainScale += (targetTerrainScale - terrainScale) * Math.min(1, dt * 1.8);
 
-      if (gameState === "playing" && !paused) {
+        // Keep the level timer running through tumbling and crash penalties
         const clampedSessionDt = Math.min(dt, 0.05);
         sessionTimeRemaining = Math.max(0, sessionTimeRemaining - clampedSessionDt);
         if (sessionTimeRemaining <= 0) {
-          gameState = "gameover";
-          audioEngine.updateEngine(false, speedMultiplier);
-          renderScene();
-          requestAnimationFrame(loop);
-          return;
+          if (currentLevel < TOTAL_LEVELS) {
+            currentLevel += 1;
+            sessionTimeRemaining = SESSION_DURATION_SECONDS;
+            levelBannerTimer = LEVEL_BANNER_DURATION;
+            targetTerrainScale = LEVEL_TERRAIN_SCALE[currentLevel] ?? 1.0;
+            lastCrashObstacle = null;
+            crashPenaltyTimer = 0;
+            crashTimer = 0;
+            crashSpinAngle = 0;
+            crashOffsetX = 0;
+            crashOffsetY = 0;
+            bikeJumpOffsetY = 0;
+            activeJumpArroyo = null;
+            gameState = "playing";
+          } else {
+            gameState = "gameover";
+            audioEngine.updateEngine(false, speedMultiplier);
+            renderScene();
+            requestAnimationFrame(loop);
+            return;
+          }
+        }
+      }
+
+      if (gameState === "playing" && !paused) {
+        if (levelBannerTimer > 0) {
+          levelBannerTimer = Math.max(0, levelBannerTimer - dt);
         }
 
         if (graceTimer > 0) {
@@ -2921,6 +3149,12 @@
 
         if (t >= 1) {
           gameState = "crashed";
+          crashPenaltyTimer = CRASH_PENALTY_DURATION;
+        }
+      } else if (gameState === "crashed") {
+        crashPenaltyTimer = Math.max(0, crashPenaltyTimer - dt);
+        if (crashPenaltyTimer <= 0) {
+          recoverFromCrashPenalty();
         }
       }
 
