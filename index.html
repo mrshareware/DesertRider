@@ -1,8 +1,8 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <!--
 APPLICATION NAME: Desert Rider
 AUTHOR: Ed S (https://github.com/mrshareware)
-LAST UPDATE: 12/18/2026
+LAST UPDATE: 12/19/2026
 ===========================================================================
 Throw a leg over a dual sport motorcycle, crank up the single-cylinder thumper, and see how
 much desert you can conquer before the clock hits zero on each of the three levels.
@@ -18,7 +18,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Desert Rider v1.1</title>
+  <title>Desert Rider v1.2</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -63,7 +63,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       position: absolute;
       inset: 0;
       z-index: 10;
-      cursor: pointer;
       display: block;
       touch-action: manipulation;
       transition: opacity 0.35s ease;
@@ -77,12 +76,19 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       height: 100%;
       display: block;
     }
-    .pulse-prompt {
-      animation: promptPulse 1.6s ease-in-out infinite;
+    .start-color-btn {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.08s ease, filter 0.12s ease;
     }
-    @keyframes promptPulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.45; }
+    .start-color-btn:hover,
+    .start-color-btn:focus-visible {
+      filter: brightness(1.14);
+      outline: none;
+    }
+    .start-color-btn:active {
+      transform: scale(0.96);
     }
 
     /* Touch Controls: hidden by default (desktop/landscape), shown in portrait mobile */
@@ -223,7 +229,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
     <canvas id="game" width="800" height="400"></canvas>
 
     <!-- Deconstructed SVG Intro Graphic (shown once on load) -->
-    <div id="intro-overlay" role="button" aria-label="Tap or Press Space to Start Desert Rider">
+    <div id="intro-overlay" aria-label="Desert Rider Intro Screen">
       <svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="introSky" x1="0" y1="0" x2="0.25" y2="1">
@@ -282,18 +288,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
             <stop offset="0%" stop-color="#fcf7ea" />
             <stop offset="65%" stop-color="#eae0c8" />
             <stop offset="100%" stop-color="#c4b596" />
-          </linearGradient>
-
-          <linearGradient id="helmetShell" x1="0.1" y1="0" x2="0.9" y2="1">
-            <stop offset="0%" stop-color="#ffffff" />
-            <stop offset="70%" stop-color="#eef2f6" />
-            <stop offset="100%" stop-color="#c7d0da" />
-          </linearGradient>
-
-          <linearGradient id="visorGlass" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#39414a" />
-            <stop offset="45%" stop-color="#14171a" />
-            <stop offset="100%" stop-color="#0b0d10" />
           </linearGradient>
 
           <linearGradient id="panelGlass" x1="0" y1="0" x2="0" y2="1">
@@ -478,57 +472,84 @@ binary, for any purpose, commercial or non-commercial, and by any means.
           <line x1="-10" y1="-18" x2="8" y2="-18" stroke="#2d3238" stroke-width="1" />
           <path d="M4,-19 L-16,-25 L-42,-34" fill="none" stroke="#9ba5b0" stroke-width="3.2" stroke-linecap="round" />
           <path d="M-21,-27 L-39,-33.5" fill="none" stroke="#2a2e33" stroke-width="5.2" stroke-linecap="round" />
-          <polygon points="-4,-34 18,-39 14,-22 0,-22" fill="#d9232e" stroke="#471014" stroke-width="1.1" />
-          <line x1="-2" y1="-33" x2="15" y2="-37.5" stroke="#ff7a82" stroke-width="1" opacity="0.55" />
+          <polygon class="bike-primary" points="-4,-34 18,-39 14,-22 0,-22" fill="#d9232e" stroke="#471014" stroke-width="1.1" />
+          <line class="bike-highlight" x1="-2" y1="-33" x2="15" y2="-37.5" stroke="#ff7a82" stroke-width="1" opacity="0.55" />
           <path d="M-28,-32 L-4,-34" stroke="#1b1e23" stroke-width="5.4" stroke-linecap="round" />
-          <polygon points="-26,-33 -46,-39 -38,-28" fill="#d9232e" stroke="#471014" stroke-width="1.1" />
-          <polygon points="18,-44 31,-39 22,-30" fill="#d9232e" stroke="#471014" stroke-width="1.1" />
-          <path d="M22,-36 Q38,-35 48,-27" fill="none" stroke="#d9232e" stroke-width="4.2" stroke-linecap="round" />
+          <polygon class="bike-primary" points="-26,-33 -46,-39 -38,-28" fill="#d9232e" stroke="#471014" stroke-width="1.1" />
+          <polygon class="bike-primary" points="18,-44 31,-39 22,-30" fill="#d9232e" stroke="#471014" stroke-width="1.1" />
+          <path class="bike-primary" d="M24.0,-32.0 Q36.5,-34.6 42.5,-31.3" fill="none" stroke="#d9232e" stroke-width="4.2" stroke-linecap="round" />
           <path d="M20,-38 L15,-47 L8,-47" fill="none" stroke="#2b2f36" stroke-width="2.8" stroke-linecap="round" />
-          <path d="M-10,-16 L-10,-9 L2,-9" fill="none" stroke="#1f2428" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M-18,-34 L-4,-25 L-10,-15" fill="none" stroke="#2c3540" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M-18,-36 L-1,-56" fill="none" stroke="#c92a2a" stroke-width="9.5" stroke-linecap="round" />
-          <path d="M-15,-42 L-3,-53" fill="none" stroke="#252a30" stroke-width="2.2" />
+          <!-- Rider pants (#2c292a) & boots (#222222) -->
+          <path d="M-10,-16 L-10,-9 L2,-9" fill="none" stroke="#222222" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M-18,-34 L-4,-25 L-10,-15" fill="none" stroke="#2c292a" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Shaded Hi-Viz backpack (aligned along back at ~45 deg below helmet) -->
+          <g transform="translate(-14,-50) rotate(45)">
+            <path d="M-6,-7 Q2,-11 8,-5 L9,9 Q3,13 -5,9 Z" fill="#c9d60f" stroke="#5b6304" stroke-width="1.2" />
+            <path d="M-4,-5 Q1,-8 5,-4 L6,7 Q1,9 -3,7 Z" fill="#e8f716" opacity="0.9" />
+            <path d="M-2,-4 L-1,6" stroke="#8a9606" stroke-width="1.1" stroke-linecap="round" />
+          </g>
+          <!-- Rider jersey (#8e8b8c) + Hi-Viz highlight (#e8f716) -->
+          <path d="M-18,-36 L-1,-56" fill="none" stroke="#8e8b8c" stroke-width="9.5" stroke-linecap="round" />
+          <path d="M-15,-42 L-3,-53" fill="none" stroke="#e8f716" stroke-width="2.4" stroke-linecap="round" />
           <path d="M-2,-52 L9,-46" fill="none" stroke="#e9ecef" stroke-width="5.2" stroke-linecap="round" />
-          <circle cx="10" cy="-46" r="2.9" fill="#1f2428" />
-          <circle cx="2" cy="-65" r="9.8" fill="url(#helmetShell)" stroke="#ced4da" stroke-width="1.3" />
-          <path d="M-5,-69 Q2,-74 10,-70" fill="none" stroke="#d9232e" stroke-width="2" />
-          <polygon points="-2,-72 18,-68 12,-64 -4,-67" fill="#d9232e" />
-          <rect x="4" y="-68" width="9.2" height="5" rx="1.2" fill="url(#visorGlass)" />
-          <line x1="5.5" y1="-66.5" x2="9" y2="-64.5" stroke="#8b95a1" stroke-width="0.9" opacity="0.72" />
+          <circle cx="10" cy="-46" r="2.9" fill="#222222" />
+          <!-- Helmet (#FFFFFF) + visor (#0b0809) -->
+          <circle cx="2" cy="-65" r="9.8" fill="#FFFFFF" stroke="#ced4da" stroke-width="1.3" />
+          <path class="bike-primary" d="M-5,-69 Q2,-74 10,-70" fill="none" stroke="#d9232e" stroke-width="2" />
+          <polygon class="bike-primary" points="-2,-72 18,-68 12,-64 -4,-67" fill="#d9232e" />
+          <rect x="4" y="-68" width="9.2" height="5" rx="1.2" fill="#0b0809" />
+          <line x1="5.5" y1="-66.5" x2="9" y2="-64.5" stroke="#5b5859" stroke-width="0.9" opacity="0.72" />
         </g>
 
-        <!-- DESERT RIDER Title with 3D Maroon Extrusion (shifted up & left) -->
-        <g text-anchor="middle" font-family="Impact, 'Arial Black', system-ui, sans-serif" font-weight="900" letter-spacing="3">
-          <text x="292" y="96" font-size="76" fill="#3a0b15">DESERT</text>
-          <text x="288" y="92" font-size="76" fill="#4f121e">DESERT</text>
-          <text x="284" y="88" font-size="76" fill="#691828">DESERT</text>
-          <text x="280" y="85" font-size="76" fill="url(#titleGrad)" stroke="#591722" stroke-width="4" paint-order="stroke">DESERT</text>
-
-          <text x="292" y="167" font-size="76" fill="#3a0b15">RIDER</text>
-          <text x="288" y="163" font-size="76" fill="#4f121e">RIDER</text>
-          <text x="284" y="159" font-size="76" fill="#691828">RIDER</text>
-          <text x="280" y="156" font-size="76" fill="url(#titleGrad)" stroke="#591722" stroke-width="4" paint-order="stroke">RIDER</text>
+        <!-- DESERT RIDER Title on one line (~10% smaller: 68px) -->
+        <g text-anchor="middle" font-family="Impact, 'Arial Black', system-ui, sans-serif" font-weight="900" letter-spacing="2.5">
+          <text x="255" y="114" font-size="68" fill="#3a0b15">DESERT RIDER</text>
+          <text x="252" y="111" font-size="68" fill="#4f121e">DESERT RIDER</text>
+          <text x="249" y="108" font-size="68" fill="#691828">DESERT RIDER</text>
+          <text x="246" y="105" font-size="68" fill="url(#titleGrad)" stroke="#591722" stroke-width="3.6" paint-order="stroke">DESERT RIDER</text>
         </g>
 
-        <!-- Version Badge (aligned with shifted RIDER) -->
-        <g transform="translate(390, 134)">
+        <!-- Version Badge (tucked right of single-line title) -->
+        <g transform="translate(454, 72)">
           <rect x="0" y="0" width="52" height="22" rx="6"
                 fill="rgba(26, 20, 28, 0.88)" stroke="#ffaa00" stroke-width="1.8" />
           <text id="intro-version-badge" x="26" y="15" text-anchor="middle"
                 font-family="system-ui, -apple-system, sans-serif"
                 font-weight="800" font-size="11.5" letter-spacing="0.5"
-                fill="#ffe066">v1.1</text>
+                fill="#ffe066">v1.2</text>
         </g>
 
-        <!-- Tap / Press [SPACE] to Start Prompt (~20% larger for mobile) -->
-        <g transform="translate(284,188) scale(1.2)">
-          <g class="pulse-prompt" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13.5" letter-spacing="1.2">
-            <text x="-82" y="5" text-anchor="middle" fill="#fff5e6">TAP /</text>
-            <rect x="-46" y="-12" width="74" height="25" rx="5" fill="#f3f4f6" stroke="#2c333a" stroke-width="2" />
-            <text x="-9" y="5.5" text-anchor="middle" fill="#1a1f24" font-size="12.5">SPACE</text>
-            <text x="72" y="5" text-anchor="middle" fill="#fff5e6">TO START</text>
+        <!-- Tap [RED] [GREEN] or [BLUE] to Start (raised ~30px above helmet) -->
+        <g transform="translate(278,162) scale(1.14)" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="13" letter-spacing="0.8">
+          <text x="-180" y="5" text-anchor="middle" fill="#fff5e6">TAP</text>
+
+          <!-- RED (R) -->
+          <g id="start-red" class="start-color-btn" role="button" tabindex="0" aria-label="Start with Red bike (R)" transform="translate(-150,-12)">
+            <rect x="0" y="0" width="54" height="25" rx="5" fill="#CC0000" stroke="#ff6b6b" stroke-width="1.8" />
+            <text x="27" y="17" text-anchor="middle" fill="#fff5e6">
+              <tspan fill="#ffe066" text-decoration="underline">R</tspan>ED
+            </text>
           </g>
+
+          <!-- GREEN (G) -->
+          <g id="start-green" class="start-color-btn" role="button" tabindex="0" aria-label="Start with Green bike (G)" transform="translate(-80,-12)">
+            <rect x="0" y="0" width="66" height="25" rx="5" fill="#174F15" stroke="#69db7c" stroke-width="1.8" />
+            <text x="33" y="17" text-anchor="middle" fill="#f3fff6">
+              <tspan fill="#ffe066" text-decoration="underline">G</tspan>REEN
+            </text>
+          </g>
+
+          <text x="10" y="5" text-anchor="middle" fill="#fff5e6">or</text>
+
+          <!-- BLUE (B) -->
+          <g id="start-blue" class="start-color-btn" role="button" tabindex="0" aria-label="Start with Blue bike (B)" transform="translate(30,-12)">
+            <rect x="0" y="0" width="56" height="25" rx="5" fill="#003399" stroke="#74c0fc" stroke-width="1.8" />
+            <text x="28" y="17" text-anchor="middle" fill="#f0f8ff">
+              <tspan fill="#ffe066" text-decoration="underline">B</tspan>LUE
+            </text>
+          </g>
+
+          <text x="125" y="5" text-anchor="middle" fill="#fff5e6">to Start</text>
         </g>
 
         <!-- Framed Instructions Block on the Right Side -->
@@ -546,8 +567,8 @@ binary, for any purpose, commercial or non-commercial, and by any means.
 
           <g font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#f5efe6">
             <text x="18" y="61"><tspan font-weight="800" fill="#ffe066">W / Tap</tspan> — Wheelie / Jump</text>
-            <text x="18" y="84"><tspan font-weight="800" fill="#ffe066">A / → / ↑</tspan> — Speed up (max 250%)</text>
-            <text x="18" y="107"><tspan font-weight="800" fill="#ffe066">S / ← / ↓</tspan> — Slow down (min 50%)</text>
+            <text x="18" y="84"><tspan font-weight="800" fill="#ffe066">A / → / ↑</tspan> — Speed up (max 75 MPH)</text>
+            <text x="18" y="107"><tspan font-weight="800" fill="#ffe066">S / ← / ↓</tspan> — Slow down (min 15 MPH)</text>
             <text x="18" y="130"><tspan font-weight="800" fill="#ffe066">Space / Esc</tspan> — Pause / Resume</text>
             <text x="18" y="153"><tspan font-weight="800" fill="#ffe066">R / Tap End</tspan> — Restart</text>
           </g>
@@ -556,7 +577,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
           <text x="117" y="183" text-anchor="middle"
                 font-family="system-ui, -apple-system, sans-serif"
                 font-size="11" font-weight="600" fill="#ffd27d">
-            200%+ Speed = 2x pts • M = Mute
+            60+ MPH = 2x pts • M = Mute
           </text>
         </g>
       </svg>
@@ -565,8 +586,8 @@ binary, for any purpose, commercial or non-commercial, and by any means.
 
   <!-- On-screen Touch Controls (Portrait mobile only) -->
   <div class="touch-controls" aria-label="Touch Controls">
-    <button type="button" class="touch-btn" id="btn-slower" data-sub="-10%">SLOWER</button>
-    <button type="button" class="touch-btn" id="btn-faster" data-sub="+10%">FASTER</button>
+    <button type="button" class="touch-btn" id="btn-slower" data-sub="-3 MPH">SLOWER</button>
+    <button type="button" class="touch-btn" id="btn-faster" data-sub="+3 MPH">FASTER</button>
     <button type="button" class="touch-btn primary" id="btn-wheelie" data-sub="JUMP / ARROYO">WHEELIE</button>
     <button type="button" class="touch-btn" id="btn-pause" data-sub="SPACE">PAUSE</button>
     <button type="button" class="touch-btn" id="btn-mute" data-sub="SFX">MUTE</button>
@@ -575,7 +596,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
   <!-- Keyboard Hint (Desktop & Landscape only) -->
   <div class="hint">
     <kbd>W</kbd> wheelie / jump arroyo &nbsp;|&nbsp;
-    <kbd>A</kbd> / <kbd>→</kbd> speed up (2x pts @ 200%+) &nbsp;|&nbsp;
+    <kbd>A</kbd> / <kbd>→</kbd> speed up (2x pts @ 60+ MPH) &nbsp;|&nbsp;
     <kbd>S</kbd> / <kbd>←</kbd> slow down &nbsp;|&nbsp;
     <kbd>Space</kbd> / <kbd>Esc</kbd> pause &nbsp;|&nbsp;
     <kbd>M</kbd> mute &nbsp;|&nbsp;
@@ -583,7 +604,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
   </div>
 
   <script>
-    const GAME_VERSION = "v1.1"; // Update version number here
+    const GAME_VERSION = "v1.2"; // Update version number here
 
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
@@ -612,9 +633,33 @@ binary, for any purpose, commercial or non-commercial, and by any means.
     resizeCanvasForDpr();
     window.addEventListener("resize", resizeCanvasForDpr);
 
+    // One-time player bike color selection (persists across restarts)
+    let selectedBikeColor = "red";
+    const BIKE_PALETTES = {
+      red: {
+        primary: "#d9232e",    // tank, fenders, headlight cowl
+        jacket: "#c92a2a",     // legacy accent
+        highlight: "#ff7a82",  // intro SVG highlight sheen
+        outline: "#471014"     // intro SVG outline
+      },
+      green: {
+        primary: "#1e7a2e",
+        jacket: "#174F15",
+        highlight: "#7ce089",
+        outline: "#0c2b0b"
+      },
+      blue: {
+        primary: "#0047cc",
+        jacket: "#003399",
+        highlight: "#74b0ff",
+        outline: "#001a4d"
+      }
+    };
+
     const baseScrollSpeed = 160;
-    const minSpeedMultiplier = 0.5; // 50%
-    const maxSpeedMultiplier = 2.5; // 250%
+    const minSpeedMultiplier = 0.5; // 50% = 15 MPH
+    const maxSpeedMultiplier = 2.5; // 250% = 75 MPH
+    const MPH_AT_100_PERCENT = 30;
     const speedStep = 0.1;
     const baseGroundY = LOGICAL_HEIGHT * 0.68;
 
@@ -670,7 +715,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       },
       rattlesnake: {
         width: 40,
-        requiredAngle: 0.17
+        requiredAngle: 0.20
       },
       arroyo: {
         width: 96,
@@ -684,6 +729,8 @@ binary, for any purpose, commercial or non-commercial, and by any means.
     let wheelieTimer = 0;
     let wheelieAngle = 0;
     let score = 0;
+    let obstaclesSpawned = 0;
+    let successfulCrossings = 0;
     let paused = false;
     let graceTimer = rockGraceDuration;
     let arroyoCooldown = 0;
@@ -734,7 +781,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
     }
 
     // =========================================================================
-    // WEB AUDIO API ENGINE (4-stroke thumper + decel pop + limiter)
+    // WEB AUDIO API ENGINE (4-stroke thumper + decel pop + Atari jingles + limiter)
     // =========================================================================
     const audioEngine = {
       ctx: null,
@@ -745,13 +792,16 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       enginePulseLfo: null,
       engineFilter: null,
       engineGain: null,
+      jingleNodes: [],
+      introJinglePlayed: false,
+      gameOverJinglePlayed: false,
       lastPopTime: 0,
       muted: false,
 
       unlock() {
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
+          if (!AudioCtx) return Promise.resolve();
           this.ctx = new AudioCtx();
 
           this.compressor = this.ctx.createDynamicsCompressor();
@@ -770,14 +820,94 @@ binary, for any purpose, commercial or non-commercial, and by any means.
           this.setupEngineHum();
         }
         if (this.ctx.state === "suspended") {
-          this.ctx.resume().catch(() => {});
+          return this.ctx.resume().catch(() => {});
         }
+        return Promise.resolve();
+      },
+
+      stopJingle() {
+        for (const node of this.jingleNodes) {
+          try {
+            if (typeof node.stop === "function") node.stop();
+            node.disconnect();
+          } catch (_) {}
+        }
+        this.jingleNodes = [];
+      },
+
+      playJinglePattern(notes, wave = "square", peakGain = 0.12) {
+        if (this.muted) return;
+
+        const resumePromise = this.unlock();
+        if (!this.ctx || !this.masterGain) return;
+
+        const startNodes = () => {
+          if (this.muted || !this.ctx || !this.masterGain) return;
+          this.stopJingle();
+          const now = this.ctx.currentTime;
+
+          for (const n of notes) {
+            const t0 = now + n.t;
+            const dur = Math.max(0.03, n.d);
+
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = wave;
+            osc.frequency.setValueAtTime(n.f, t0);
+            if (n.slideTo) {
+              osc.frequency.exponentialRampToValueAtTime(n.slideTo, t0 + dur);
+            }
+
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.linearRampToValueAtTime(peakGain, t0 + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+            osc.connect(gain);
+            gain.connect(this.masterGain);
+            osc.start(t0);
+            osc.stop(t0 + dur + 0.02);
+
+            this.jingleNodes.push(osc, gain);
+          }
+        };
+
+        if (this.ctx.state === "suspended" && resumePromise) {
+          resumePromise.then(startNodes);
+        } else {
+          startNodes();
+        }
+      },
+
+      playIntroJingle() {
+        if (this.muted || this.introJinglePlayed || gameState !== "intro") return;
+        this.introJinglePlayed = true;
+        this.playJinglePattern([
+          { t: 0.00, d: 0.14, f: 220 },
+          { t: 0.16, d: 0.14, f: 277.18 },
+          { t: 0.32, d: 0.14, f: 329.63 },
+          { t: 0.48, d: 0.14, f: 440 },
+          { t: 0.68, d: 0.12, f: 329.63 },
+          { t: 0.82, d: 0.12, f: 440 },
+          { t: 0.98, d: 0.24, f: 554.37 },
+          { t: 1.26, d: 0.72, f: 659.25, slideTo: 640 }
+        ], "square", 0.11);
+      },
+
+      playGameOverJingle() {
+        if (this.muted || this.gameOverJinglePlayed || gameState !== "gameover") return;
+        this.gameOverJinglePlayed = true;
+        this.playJinglePattern([
+          { t: 0.00, d: 0.22, f: 392.0 },
+          { t: 0.25, d: 0.22, f: 369.99 },
+          { t: 0.50, d: 0.22, f: 349.23 },
+          { t: 0.75, d: 0.36, f: 329.63, slideTo: 311.13 },
+          { t: 1.18, d: 0.80, f: 220.0, slideTo: 110.0 }
+        ], "sawtooth", 0.12);
       },
 
       setupEngineHum() {
         if (!this.ctx || this.engineOsc) return;
 
-        // Primary exhaust oscillators (single-cylinder 4-stroke character)
         const osc = this.ctx.createOscillator();
         const subOsc = this.ctx.createOscillator();
         osc.type = "sawtooth";
@@ -790,7 +920,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
         oscMix.gain.value = 0.85;
         subMix.gain.value = 0.25;
 
-        // Firing-cadence LFO (chug-chug-chug pulse)
         const pulseLfo = this.ctx.createOscillator();
         const pulseDepth = this.ctx.createGain();
         const pulseCarrier = this.ctx.createGain();
@@ -903,6 +1032,9 @@ binary, for any purpose, commercial or non-commercial, and by any means.
         const muteBtn = document.getElementById("btn-mute");
         if (muteBtn) {
           muteBtn.textContent = this.muted ? "UNMUTE" : "MUTE";
+        }
+        if (this.muted) {
+          this.stopJingle();
         }
         if (this.masterGain && this.ctx) {
           this.masterGain.gain.setTargetAtTime(
@@ -1056,11 +1188,34 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       }
     }
 
+    function applyIntroBikeColor(colorKey) {
+      const pal = BIKE_PALETTES[colorKey] || BIKE_PALETTES.red;
+      const overlay = document.getElementById("intro-overlay");
+      if (!overlay) return;
+
+      overlay.querySelectorAll(".bike-primary").forEach((el) => {
+        const tag = el.tagName.toLowerCase();
+        if (tag === "path" && el.getAttribute("fill") === "none") {
+          el.setAttribute("stroke", pal.primary);
+        } else {
+          el.setAttribute("fill", pal.primary);
+          if (el.hasAttribute("stroke")) el.setAttribute("stroke", pal.outline);
+        }
+      });
+      overlay.querySelectorAll(".bike-highlight").forEach((el) => {
+        el.setAttribute("stroke", pal.highlight);
+      });
+    }
+
     function dismissIntroAndStart() {
       if (gameState !== "intro") return;
+      audioEngine.stopJingle();
       audioEngine.unlock();
       speedMultiplier = 1.0;
       syncSpeedBonusUi();
+      score = 0;
+      obstaclesSpawned = 0;
+      successfulCrossings = 0;
       gameState = "playing";
       currentLevel = 1;
       levelBannerTimer = LEVEL_BANNER_DURATION;
@@ -1074,14 +1229,52 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       }
     }
 
-    if (introOverlay) {
-      introOverlay.addEventListener("pointerdown", (event) => {
+    function startWithColor(colorKey) {
+      if (gameState !== "intro") return;
+      audioEngine.stopJingle();
+      selectedBikeColor = colorKey;
+      applyIntroBikeColor(colorKey);
+      dismissIntroAndStart();
+    }
+
+    function bindStartColorControl(id, colorKey) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("pointerenter", () => applyIntroBikeColor(colorKey));
+      el.addEventListener("focus", () => applyIntroBikeColor(colorKey));
+      el.addEventListener("pointerdown", (event) => {
         event.preventDefault();
-        dismissIntroAndStart();
+        event.stopPropagation();
+        startWithColor(colorKey);
+      });
+      el.addEventListener("keydown", (event) => {
+        if (event.code === "Enter" || event.code === "Space") {
+          event.preventDefault();
+          startWithColor(colorKey);
+        }
       });
     }
 
+    bindStartColorControl("start-red", "red");
+    bindStartColorControl("start-green", "green");
+    bindStartColorControl("start-blue", "blue");
+
+    function armIntroJingleOnFirstGesture() {
+      const trigger = (event) => {
+        if (gameState !== "intro" || audioEngine.muted || audioEngine.introJinglePlayed) return;
+        if (event && event.target && event.target.closest && event.target.closest(".start-color-btn")) {
+          return;
+        }
+        audioEngine.playIntroJingle();
+      };
+
+      window.addEventListener("pointerdown", trigger, { capture: true, passive: true });
+      window.addEventListener("keydown", trigger, { capture: true, passive: true });
+    }
+    armIntroJingleOnFirstGesture();
+
     canvas.addEventListener("pointerdown", (event) => {
+      audioEngine.stopJingle();
       audioEngine.unlock();
       if (gameState === "gameover") {
         event.preventDefault();
@@ -1104,6 +1297,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
 
       btn.addEventListener("pointerdown", (event) => {
         event.preventDefault();
+        audioEngine.stopJingle();
         audioEngine.unlock();
         if (btn.setPointerCapture) {
           try { btn.setPointerCapture(event.pointerId); } catch (_) {}
@@ -1131,11 +1325,9 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       if (gameState === "playing" && !paused) adjustSpeed(speedStep);
     });
     bindHoldButton("btn-wheelie", () => {
-      if (gameState === "intro") {
-        dismissIntroAndStart();
-      } else if (gameState === "gameover") {
+      if (gameState === "gameover") {
         resetGame();
-      } else {
+      } else if (gameState === "playing") {
         triggerWheelie();
       }
     });
@@ -1410,6 +1602,10 @@ binary, for any purpose, commercial or non-commercial, and by any means.
     }
 
     function drawHeadlight(ctx, bike) {
+      const p = lightingState.phase;
+      const isDuskNightOrDawn = (p >= 0.18 && p <= 0.94);
+      if (!isDuskNightOrDawn) return;
+
       const intensity = lightingState.current.headlight;
       if (intensity <= 0.01) return;
 
@@ -1470,6 +1666,8 @@ binary, for any purpose, commercial or non-commercial, and by any means.
     }
 
     function resetGame() {
+      audioEngine.stopJingle();
+      audioEngine.gameOverJinglePlayed = false;
       speedMultiplier = 1.0;
       syncSpeedBonusUi();
       scrollOffset = 0;
@@ -1477,6 +1675,8 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       wheelieTimer = 0;
       wheelieAngle = 0;
       score = 0;
+      obstaclesSpawned = 0;
+      successfulCrossings = 0;
       paused = false;
       const pauseBtn = document.getElementById("btn-pause");
       if (pauseBtn) pauseBtn.textContent = "PAUSE";
@@ -1515,7 +1715,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
         lastCrashObstacle.cleared = true;
       }
 
-      speedMultiplier = minSpeedMultiplier; // 50%
+      speedMultiplier = minSpeedMultiplier; // 50% = 15 MPH
       syncSpeedBonusUi();
 
       wheelieTimer = 0;
@@ -1602,7 +1802,11 @@ binary, for any purpose, commercial or non-commercial, and by any means.
           hit: false,
           jumpStarted: false
         });
-        nextObstacleWorldX += (tierKey === "arroyo" ? 410 : 320) + Math.random() * 240;
+        obstaclesSpawned += 1;
+        const baseGap = (tierKey === "arroyo" ? 410 : 320) + Math.random() * 240;
+        const jitter = currentLevel >= 2 ? 0.8 + Math.random() * 0.4 : 1.0; // ±20% on L2–L3
+        const minGap = tierKey === "arroyo" ? 340 : 240;
+        nextObstacleWorldX += Math.max(minGap, baseGap * jitter);
       }
 
       obstacles = obstacles.filter((o) => o.worldX > scrollOffset - 220);
@@ -1611,6 +1815,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
     window.addEventListener("keydown", (event) => {
       if (event.repeat) return;
 
+      audioEngine.stopJingle();
       audioEngine.unlock();
 
       if (event.code === "KeyM") {
@@ -1620,9 +1825,15 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       }
 
       if (gameState === "intro") {
-        if (event.code === "Space" || event.code === "Enter") {
+        if (event.code === "KeyR") {
           event.preventDefault();
-          dismissIntroAndStart();
+          startWithColor("red");
+        } else if (event.code === "KeyG") {
+          event.preventDefault();
+          startWithColor("green");
+        } else if (event.code === "KeyB") {
+          event.preventDefault();
+          startWithColor("blue");
         }
         return;
       }
@@ -1712,56 +1923,168 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.restore();
     }
 
-    function drawHud() {
-      const percent = Math.round(speedMultiplier * 100);
+    function drawSpeedometer(cx, cy, radius) {
+      const mph = Math.round(speedMultiplier * MPH_AT_100_PERCENT);
+      const minMph = 15;
+      const maxMph = 75;
+      const ratio = Math.max(0, Math.min(1, (mph - minMph) / (maxMph - minMph)));
       const isBonusSpeed = speedMultiplier >= 2.0;
       const isLowTime = sessionTimeRemaining <= 15;
 
+      const flatY = cy + radius * 0.68;
+      const cutHalfAngle = Math.acos((flatY - cy) / radius);
+      const startArc = Math.PI * 0.5 + cutHalfAngle;
+      const endArc = Math.PI * 0.5 - cutHalfAngle + Math.PI * 2;
+
       ctx.save();
-      ctx.font = "700 15px system-ui, sans-serif";
+
+      ctx.fillStyle = "rgba(0, 0, 0, 0.32)";
+      ctx.beginPath();
+      ctx.arc(cx + 1.5, cy + 2.5, radius + 3.5, startArc, endArc, false);
+      ctx.lineTo(cx + 1.5 + Math.cos(startArc) * (radius + 3.5), flatY + 3.5);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + 3, startArc, endArc, false);
+      ctx.closePath();
+      ctx.fillStyle = "#08090b";
+      ctx.fill();
+      ctx.lineWidth = 2.6;
+      ctx.strokeStyle = isBonusSpeed ? "#ffe066" : "#b8c0c8";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, startArc, endArc, false);
+      ctx.closePath();
+      ctx.fillStyle = "#101216";
+      ctx.fill();
+
+      const needleStart = Math.PI * 0.80;
+      const needleEnd = Math.PI * 2.20;
+      const sweep = needleEnd - needleStart;
+
+      const bonusStart = needleStart + ((60 - minMph) / (maxMph - minMph)) * sweep;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius - 4, bonusStart, needleEnd, false);
+      ctx.strokeStyle = "rgba(255, 200, 50, 0.72)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      for (let v = minMph; v <= maxMph; v += 5) {
+        const t = (v - minMph) / (maxMph - minMph);
+        const ang = needleStart + t * sweep;
+        const isMajor = (v - minMph) % 15 === 0;
+        const rOuter = radius - 3;
+        const rInner = isMajor ? radius - 9.5 : radius - 6.5;
+
+        ctx.strokeStyle = v >= 60 ? "#ffe066" : "#e9ecef";
+        ctx.lineWidth = isMajor ? 1.8 : 1.0;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * rInner, cy + Math.sin(ang) * rInner);
+        ctx.lineTo(cx + Math.cos(ang) * rOuter, cy + Math.sin(ang) * rOuter);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#d9e0e7";
+      ctx.font = "700 8.5px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      const labelValues = [15, 45, 75];
+      for (const lv of labelValues) {
+        const t = (lv - minMph) / (maxMph - minMph);
+        const ang = needleStart + t * sweep;
+        const rText = radius - 15.5;
+        const lx = cx + Math.cos(ang) * rText;
+        const ly = cy + Math.sin(ang) * rText + (lv === 45 ? 2 : -4);
+        ctx.fillText(String(lv), lx, ly);
+      }
+
+      const needleAng = needleStart + ratio * sweep;
+      ctx.strokeStyle = isBonusSpeed ? "#ffe066" : "#ff5a36";
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(cx - Math.cos(needleAng) * 5, cy - Math.sin(needleAng) * 5);
+      ctx.lineTo(cx + Math.cos(needleAng) * (radius - 9), cy + Math.sin(needleAng) * (radius - 9));
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#0b0d10";
+      ctx.beginPath();
+      ctx.arc(cx, cy, 1.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = isBonusSpeed ? "#ffe066" : "#ffffff";
+      ctx.font = "800 14px system-ui, -apple-system, sans-serif";
+      ctx.fillText(`${mph}`, cx, cy - 14);
+
+      ctx.fillStyle = "#e9ecef";
+      ctx.font = "700 7px system-ui, sans-serif";
+      ctx.fillText("MPH", cx, cy + 7.5);
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+      ctx.fillRect(cx - 28, cy + 14.5, 56, 1);
+
+      ctx.fillStyle = isLowTime ? "#ff6b6b" : "#ffe066";
+      ctx.font = "700 9.5px system-ui, -apple-system, sans-serif";
+      ctx.fillText(`L${currentLevel} • ${formatTimer(sessionTimeRemaining)}`, cx, cy + 23.5);
+
+      ctx.restore();
+    }
+
+    function drawHud() {
+      ctx.save();
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      // Upper-left: level + countdown timer
+      // Upper-left: SFX ON / MUTED badge
       ctx.fillStyle = "rgba(26, 31, 36, 0.58)";
       ctx.beginPath();
-      ctx.roundRect(16, 16, 128, 32, 8);
-      ctx.fill();
-      ctx.fillStyle = isLowTime ? "#ff6b6b" : "#ffe066";
-      ctx.fillText(`L${currentLevel} • ${formatTimer(sessionTimeRemaining)}`, 80, 32);
-
-      // Upper-right: Score pill
-      ctx.fillStyle = "rgba(26, 31, 36, 0.55)";
-      ctx.beginPath();
-      ctx.roundRect(LOGICAL_WIDTH - 256, 16, 104, 32, 8);
-      ctx.fill();
-      ctx.fillStyle = "#ffe066";
-      ctx.fillText(`Score: ${score}`, LOGICAL_WIDTH - 204, 32);
-
-      // Upper-right: Speed pill
-      const speedPillWidth = isBonusSpeed ? 136 : 112;
-      const speedPillX = LOGICAL_WIDTH - speedPillWidth - 16;
-      ctx.fillStyle = "rgba(26, 31, 36, 0.55)";
-      ctx.beginPath();
-      ctx.roundRect(speedPillX, 16, speedPillWidth, 32, 8);
-      ctx.fill();
-      ctx.fillStyle = isBonusSpeed ? "#ffe066" : "#ffffff";
-      ctx.fillText(
-        isBonusSpeed ? `Speed: ${percent}% 2x` : `Speed: ${percent}%`,
-        speedPillX + speedPillWidth / 2,
-        32
-      );
-
-      // Far right directly underneath Speed pill: SFX ON / MUTED toggle
-      const sfxWidth = 82;
-      const sfxX = LOGICAL_WIDTH - sfxWidth - 16;
-      ctx.fillStyle = "rgba(26, 31, 36, 0.58)";
-      ctx.beginPath();
-      ctx.roundRect(sfxX, 54, sfxWidth, 28, 8);
+      ctx.roundRect(16, 16, 86, 28, 8);
       ctx.fill();
       ctx.fillStyle = audioEngine.muted ? "#ff8787" : "#b8e994";
-      ctx.font = "600 12.5px system-ui, sans-serif";
-      ctx.fillText(audioEngine.muted ? "MUTED" : "SFX ON", sfxX + sfxWidth / 2, 68);
+      ctx.font = "700 12.5px system-ui, sans-serif";
+      ctx.fillText(audioEngine.muted ? "MUTED" : "SFX ON", 59, 30);
+
+      // Upper-left (below SFX): Obstacles spawned
+      ctx.fillStyle = "rgba(26, 31, 36, 0.58)";
+      ctx.beginPath();
+      ctx.roundRect(16, 50, 108, 24, 7);
+      ctx.fill();
+      ctx.fillStyle = "#e9ecef";
+      ctx.font = "700 11.5px system-ui, sans-serif";
+      ctx.fillText(`Obstacles: ${obstaclesSpawned}`, 70, 62);
+
+      // Upper-left (below Obstacles): Successful crossings
+      ctx.fillStyle = "rgba(26, 31, 36, 0.58)";
+      ctx.beginPath();
+      ctx.roundRect(16, 78, 108, 24, 7);
+      ctx.fill();
+      ctx.fillStyle = "#b8e994";
+      ctx.font = "700 11.5px system-ui, sans-serif";
+      ctx.fillText(`Cleared: ${successfulCrossings}`, 70, 90);
+
+      // Upper-right: Score pill shifted left for breathing room around the dial
+      const speedoRadius = 47;
+      const speedoCx = LOGICAL_WIDTH - speedoRadius - 18;
+      const speedoCy = 10 + speedoRadius;
+
+      const scoreW = 104;
+      const scoreX = speedoCx - speedoRadius - scoreW - 22;
+      ctx.fillStyle = "rgba(26, 31, 36, 0.58)";
+      ctx.beginPath();
+      ctx.roundRect(scoreX, 16, scoreW, 30, 8);
+      ctx.fill();
+      ctx.fillStyle = "#ffe066";
+      ctx.font = "700 14.5px system-ui, sans-serif";
+      ctx.fillText(`Score: ${score}`, scoreX + scoreW / 2, 31);
+
+      // Upper-right: Retro flat-bottomed black dirt bike speedometer
+      drawSpeedometer(speedoCx, speedoCy, speedoRadius);
 
       ctx.restore();
     }
@@ -2315,6 +2638,91 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.restore();
     }
 
+    function drawPricklyPear(x, baseY, height, seed) {
+      const s = height / 18; // ~17.6px target height (2/3 of 26.4 smallest saguaro)
+
+      ctx.save();
+      ctx.translate(x, baseY);
+      ctx.scale(s, s);
+      ctx.lineJoin = "round";
+
+      ctx.fillStyle = "rgba(58, 28, 4, 0.25)";
+      ctx.beginPath();
+      ctx.ellipse(0, 1.5, 9.5, 2.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#2d7a47";
+      ctx.strokeStyle = "#164627";
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.ellipse(0, -5.2, 4.4, 5.4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#368d52";
+      ctx.beginPath();
+      ctx.ellipse(-5.4, -10.5, 3.6, 4.6, -0.52, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#25693c";
+      ctx.beginPath();
+      ctx.ellipse(5.5, -10.8, 3.5, 4.4, 0.55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#3d9b5b";
+      ctx.beginPath();
+      ctx.ellipse(0.4, -13.2, 3.2, 4.0, 0.08, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(182, 232, 165, 0.48)";
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(-1.1, -1.6);
+      ctx.lineTo(-0.8, -9.2);
+      ctx.stroke();
+
+      const fruits = [
+        { fx: -7.8, fy: -14.2, rot: -0.55 },
+        { fx: -1.6, fy: -17.3, rot: -0.12 },
+        { fx: 2.6,  fy: -17.2, rot: 0.16  },
+        { fx: 8.1,  fy: -14.4, rot: 0.58  }
+      ];
+      for (const f of fruits) {
+        ctx.save();
+        ctx.translate(f.fx, f.fy);
+        ctx.rotate(f.rot);
+        ctx.fillStyle = "#d62839";
+        ctx.strokeStyle = "#6e111b";
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 1.5, 2.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#ff758f";
+        ctx.beginPath();
+        ctx.arc(-0.3, -0.7, 0.55, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.strokeStyle = "#f3e5ab";
+      ctx.lineWidth = 0.7;
+      for (let i = 0; i < 5; i++) {
+        const sx = (seededRandom(seed + i * 5.3) - 0.5) * 12;
+        const sy = -4 - seededRandom(seed + i * 7.9) * 10;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx + (i % 2 === 0 ? 1.6 : -1.6), sy - 1.5);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
     function drawCacti() {
       const spacing = 110;
       const startIndex = Math.floor(scrollOffset / spacing);
@@ -2332,8 +2740,13 @@ binary, for any purpose, commercial or non-commercial, and by any means.
         const depthFactor = Math.abs(Math.cos(i * 7.3));
         const baseY = minBaseY + depthFactor * Math.max(0, maxBaseY - minBaseY);
 
-        const armStyle = Math.abs(i) % 3;
-        drawSingleCactus(screenX, baseY, height, armStyle, i * 13.7);
+        if (Math.abs(i) % 10 === 0) {
+          const pearHeight = (26.4 * 2) / 3; // ~17.6px (2/3 of smallest saguaro)
+          drawPricklyPear(screenX, baseY, pearHeight, i * 13.7);
+        } else {
+          const armStyle = Math.abs(i) % 3;
+          drawSingleCactus(screenX, baseY, height, armStyle, i * 13.7);
+        }
 
         if (seededRandom(i * 17.13) < 0.30) {
           const side = seededRandom(i * 41.7) < 0.5 ? "left" : "right";
@@ -2348,7 +2761,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
     function drawTerrain() {
       const cur = lightingState.current;
 
-      // Build terrain silhouette once for fill, clipping, and rim stroke
       ctx.beginPath();
       ctx.moveTo(0, LOGICAL_HEIGHT);
       for (let x = 0; x <= LOGICAL_WIDTH; x += 2) {
@@ -2358,7 +2770,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.lineTo(LOGICAL_WIDTH, LOGICAL_HEIGHT);
       ctx.closePath();
 
-      // Base warm-to-deep-ochre desert gradient
       const sandGrad = ctx.createLinearGradient(0, baseGroundY - 45, 0, LOGICAL_HEIGHT);
       sandGrad.addColorStop(0.0, "#f5ab1d");
       sandGrad.addColorStop(0.32, "#df8708");
@@ -2370,14 +2781,12 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.save();
       ctx.clip();
 
-      // Apply day/night lighting tint inside the terrain
       ctx.save();
       ctx.globalCompositeOperation = "multiply";
       ctx.fillStyle = rgbToCss(cur.groundTint, 0.76);
       ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
       ctx.restore();
 
-      // Layered dune terraces with paired shadow & sunlit crest edges
       const terraces = [
         { depth: 18, amp: 8,  freq: 0.011, phase: 0.4, shadow: "rgba(58, 24, 2, 0.34)",  crest: "rgba(255, 224, 130, 0.24)", lw: 5 },
         { depth: 42, amp: 11, freq: 0.008, phase: 1.9, shadow: "rgba(44, 17, 1, 0.40)",  crest: "rgba(255, 200, 102, 0.16)", lw: 7 },
@@ -2408,7 +2817,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
         ctx.stroke();
       }
 
-      // World-locked wind ripples and grit (no swimming/jitter)
       const rippleStep = 28;
       const startRipple = Math.floor((scrollOffset - 40) / rippleStep);
       const endRipple = Math.ceil((scrollOffset + LOGICAL_WIDTH + 40) / rippleStep);
@@ -2440,7 +2848,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
         }
       }
 
-      // Subtle backlit horizon rim so the bike and obstacles stay readable
       ctx.beginPath();
       for (let x = 0; x <= LOGICAL_WIDTH; x += 2) {
         const y = getTerrainHeight(x + scrollOffset) + 2;
@@ -2453,7 +2860,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
 
       ctx.restore();
 
-      // Crisp horizon edge
       ctx.beginPath();
       for (let x = 0; x <= LOGICAL_WIDTH; x += 2) {
         const y = getTerrainHeight(x + scrollOffset);
@@ -2546,6 +2952,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
 
     function drawDirtBike(pose) {
       const { rearY, slopeAngle, bounce, activeWheelie, axleY } = pose;
+      const pal = BIKE_PALETTES[selectedBikeColor] || BIKE_PALETTES.red;
 
       ctx.save();
       ctx.translate(bikeScreenX + crashOffsetX, rearY + crashOffsetY);
@@ -2626,7 +3033,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.lineTo(-25, -27.5);
       ctx.stroke();
 
-      ctx.fillStyle = "#d9232e";
+      ctx.fillStyle = pal.primary;
       ctx.beginPath();
       ctx.moveTo(1, -26);
       ctx.lineTo(14, -30);
@@ -2642,7 +3049,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.lineTo(2, -26.5);
       ctx.stroke();
 
-      ctx.fillStyle = "#d9232e";
+      ctx.fillStyle = pal.primary;
       ctx.beginPath();
       ctx.moveTo(-18, -26.5);
       ctx.lineTo(-29, -30.5);
@@ -2650,7 +3057,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.closePath();
       ctx.fill();
 
-      ctx.fillStyle = "#d9232e";
+      ctx.fillStyle = pal.primary;
       ctx.beginPath();
       ctx.moveTo(13, -34);
       ctx.lineTo(21, -31);
@@ -2661,7 +3068,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.fillStyle = "#1f2428";
       ctx.fillRect(18.5, -30, 2.5, 3);
 
-      ctx.strokeStyle = "#d9232e";
+      ctx.strokeStyle = pal.primary;
       ctx.lineWidth = 3.2;
       ctx.beginPath();
       ctx.moveTo(15, -28);
@@ -2676,7 +3083,8 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.lineTo(5, -36);
       ctx.stroke();
 
-      ctx.strokeStyle = "#1f2428";
+      // Boots (#222222)
+      ctx.strokeStyle = "#222222";
       ctx.lineWidth = 4.6;
       ctx.beginPath();
       ctx.moveTo(-4, -15);
@@ -2684,7 +3092,8 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.lineTo(3.5, -10.5);
       ctx.stroke();
 
-      ctx.strokeStyle = "#2c3540";
+      // Pants (#2c292a)
+      ctx.strokeStyle = "#2c292a";
       ctx.lineWidth = 5.4;
       ctx.beginPath();
       ctx.moveTo(-9, -27);
@@ -2692,18 +3101,36 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.lineTo(-4, -14);
       ctx.stroke();
 
-      ctx.fillStyle = "#d9232e";
+      // Shaded Hi-Viz backpack (aligned along back at ~45 deg below helmet)
+      ctx.save();
+      ctx.translate(-8.5, -40.5);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = "#c9d60f";
+      ctx.strokeStyle = "#5b6304";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(-4.5, -5.5, 9, 11, 3);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#e8f716";
+      ctx.beginPath();
+      ctx.roundRect(-3, -4, 5.2, 6.8, 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = pal.primary;
       ctx.fillRect(-5.5, -18.5, 4, 4);
 
-      ctx.strokeStyle = "#c92a2a";
+      // Jersey (#8e8b8c) + Hi-Viz highlight (#e8f716)
+      ctx.strokeStyle = "#8e8b8c";
       ctx.lineWidth = 7.4;
       ctx.beginPath();
       ctx.moveTo(-9, -28);
       ctx.lineTo(2.5, -42.5);
       ctx.stroke();
 
-      ctx.strokeStyle = "#252a30";
-      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = "#e8f716";
+      ctx.lineWidth = 2.1;
       ctx.beginPath();
       ctx.moveTo(-7, -33);
       ctx.lineTo(1, -41);
@@ -2716,12 +3143,13 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.lineTo(6.5, -35.5);
       ctx.stroke();
 
-      ctx.fillStyle = "#1f2428";
+      ctx.fillStyle = "#222222";
       ctx.beginPath();
       ctx.arc(7, -35.5, 2.5, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = "#f8f9fa";
+      // Helmet (#FFFFFF) + visor (#0b0809)
+      ctx.fillStyle = "#FFFFFF";
       ctx.beginPath();
       ctx.arc(4.5, -50, 7.6, 0, Math.PI * 2);
       ctx.fill();
@@ -2739,7 +3167,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.closePath();
       ctx.fill();
 
-      ctx.fillStyle = "#d9232e";
+      ctx.fillStyle = pal.primary;
       ctx.beginPath();
       ctx.moveTo(1, -55.5);
       ctx.lineTo(16.5, -53);
@@ -2748,7 +3176,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.closePath();
       ctx.fill();
 
-      ctx.fillStyle = "#14171a";
+      ctx.fillStyle = "#0b0809";
       ctx.fillRect(6.5, -52.5, 6.8, 3.8);
 
       ctx.restore();
@@ -2813,6 +3241,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
 
           if (rearWheelWorldX > obsRight) {
             obs.cleared = true;
+            successfulCrossings += 1;
             const isBonus = speedMultiplier >= 2.0;
             const points = isBonus ? 2 : 1;
             score += points;
@@ -2835,6 +3264,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
 
         if (rearWheelWorldX > obsRight) {
           obs.cleared = true;
+          successfulCrossings += 1;
           const isBonus = speedMultiplier >= 2.0;
           const points = isBonus ? 2 : 1;
           score += points;
@@ -2869,7 +3299,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.fillStyle = "#ffffff";
       ctx.font = "600 18px system-ui, sans-serif";
       ctx.fillText(
-        `50% Speed Penalty  •  Resuming in ${crashPenaltyTimer.toFixed(1)}s`,
+        `15 MPH Penalty  •  Resuming in ${crashPenaltyTimer.toFixed(1)}s`,
         LOGICAL_WIDTH / 2,
         LOGICAL_HEIGHT / 2 + 30
       );
@@ -2898,8 +3328,21 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.restore();
     }
 
+    function getPlayerGrade(cleared, spawned) {
+      if (spawned <= 0) return "F";
+      if (cleared >= spawned) return "A+";
+      const pct = (cleared / spawned) * 100;
+      if (pct >= 90) return "A";
+      if (pct >= 80) return "B";
+      if (pct >= 70) return "C";
+      if (pct >= 60) return "D";
+      return "F";
+    }
+
     function drawGameOverScreen() {
       if (gameState !== "gameover") return;
+
+      audioEngine.playGameOverJingle();
 
       const skyGrad = ctx.createLinearGradient(0, 0, 0, LOGICAL_HEIGHT);
       skyGrad.addColorStop(0, "#2a1c40");
@@ -2998,7 +3441,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.strokeText("RIDER", 322, 174);
       ctx.fillText("RIDER", 322, 174);
 
-      // Version Badge matching intro screen
       ctx.fillStyle = "rgba(26, 20, 28, 0.88)";
       ctx.strokeStyle = "#ffaa00";
       ctx.lineWidth = 1.8;
@@ -3012,35 +3454,50 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.textBaseline = "middle";
       ctx.fillText(GAME_VERSION, 458, 163);
 
+      // Expanded GAME OVER panel with YOUR WHEELIE GRADE
       ctx.fillStyle = "rgba(26, 20, 28, 0.88)";
       ctx.strokeStyle = "#ffaa00";
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.roundRect(534, 34, 234, 202, 10);
+      ctx.roundRect(534, 24, 234, 248, 10);
       ctx.fill();
       ctx.stroke();
 
       ctx.strokeStyle = "rgba(198, 40, 40, 0.85)";
       ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.roundRect(539, 39, 224, 192, 7);
+      ctx.roundRect(539, 29, 224, 238, 7);
       ctx.stroke();
 
       ctx.fillStyle = "#ff6b6b";
       ctx.font = "900 28px Impact, 'Arial Black', system-ui, sans-serif";
-      ctx.fillText("GAME OVER", 651, 74);
+      ctx.fillText("GAME OVER", 651, 58);
 
       ctx.fillStyle = "#f5efe6";
-      ctx.font = "700 14px system-ui, sans-serif";
-      ctx.fillText("FINAL SCORE", 651, 116);
+      ctx.font = "700 13px system-ui, sans-serif";
+      ctx.fillText("FINAL SCORE", 651, 88);
 
       ctx.fillStyle = "#ffe066";
-      ctx.font = "900 58px system-ui, -apple-system, sans-serif";
-      ctx.fillText(`${score}`, 651, 168);
+      ctx.font = "900 52px system-ui, -apple-system, sans-serif";
+      ctx.fillText(`${score}`, 651, 130);
+
+      const grade = getPlayerGrade(successfulCrossings, obstaclesSpawned);
+      const gradeColor =
+        grade === "A+" || grade === "A" ? "#69db7c" :
+        grade === "B" ? "#ffe066" :
+        grade === "C" ? "#ffa94d" : "#ff6b6b";
+
+      ctx.fillStyle = "#f5efe6";
+      ctx.font = "700 13px system-ui, sans-serif";
+      ctx.fillText("YOUR WHEELIE GRADE", 651, 174);
+
+      ctx.fillStyle = gradeColor;
+      ctx.font = "900 44px system-ui, -apple-system, sans-serif";
+      ctx.fillText(grade, 651, 212);
 
       ctx.fillStyle = "#ffd27d";
-      ctx.font = "600 13px system-ui, sans-serif";
-      ctx.fillText("Tap or Press R to Restart", 651, 218);
+      ctx.font = "600 12.5px system-ui, sans-serif";
+      ctx.fillText("Tap or Press R to Restart", 651, 250);
       ctx.restore();
     }
 
@@ -3078,7 +3535,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
         updateLighting(dt);
         terrainScale += (targetTerrainScale - terrainScale) * Math.min(1, dt * 1.8);
 
-        // Keep the level timer running through tumbling and crash penalties
         const clampedSessionDt = Math.min(dt, 0.05);
         sessionTimeRemaining = Math.max(0, sessionTimeRemaining - clampedSessionDt);
         if (sessionTimeRemaining <= 0) {
