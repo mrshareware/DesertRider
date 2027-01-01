@@ -5,7 +5,7 @@ AUTHOR: Ed S (https://github.com/mrshareware)
 LAST UPDATE: 12/19/2026
 ===========================================================================
 Throw a leg over a dual sport motorcycle, crank up the single-cylinder thumper, and see how
-much desert you can conquer before the clock hits zero on each of the three levels.
+much desert you can conquer before the clock hits zero on each of the five levels.
 No downloads, no loading screens, just pure dusty arcade chaos.
 
 Public Domain
@@ -18,7 +18,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Desert Rider v1.2</title>
+  <title>Desert Rider v1.3</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -91,7 +91,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       transform: scale(0.96);
     }
 
-    /* Touch Controls: hidden by default (desktop/landscape), shown in portrait mobile */
+    /* Touch Controls: hidden by default (desktop/pointer), shown on touch devices */
     .touch-controls {
       display: none;
       width: 100%;
@@ -155,19 +155,14 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       color: #fff;
     }
 
-    @media (orientation: portrait) and (max-width: 820px) {
-      body {
-        gap: 10px;
-      }
-      .desert-frame {
-        width: 100%;
-        border-width: 14px;
-        border-image-slice: 24;
+    /* Show touch controls on phones/tablets in BOTH portrait and landscape */
+    @media (hover: none) and (pointer: coarse) {
+      .hint {
+        display: none;
       }
       .touch-controls {
         display: grid;
         width: 100%;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
         padding: 8px;
         border-radius: 14px;
@@ -182,12 +177,10 @@ binary, for any purpose, commercial or non-commercial, and by any means.
         justify-content: center;
         gap: 2px;
         border-radius: 12px;
-        padding: 12px 10px;
         background: linear-gradient(180deg, #33272d 0%, #211b20 100%);
         border: 1px solid rgba(255, 186, 36, 0.26);
         border-bottom: 4px solid #120e12;
         color: #fff5e4;
-        font-size: 0.95rem;
         letter-spacing: 0.08em;
         box-shadow: inset 0 1px 0 rgba(255, 245, 228, 0.12);
       }
@@ -200,9 +193,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
         opacity: 0.85;
       }
       .touch-btn.primary {
-        grid-column: span 2;
-        padding: 15px 12px;
-        font-size: 1.08rem;
         background: linear-gradient(180deg, #e03a34 0%, #a61c1c 100%);
         border-color: #ffba24;
         border-bottom: 4px solid #5e0e12;
@@ -218,8 +208,63 @@ binary, for any purpose, commercial or non-commercial, and by any means.
         transform: translateY(2px);
         border-bottom-width: 2px;
       }
-      .hint {
+    }
+
+    /* Portrait mobile: stacked 2-column grid with full-width WHEELIE */
+    @media (orientation: portrait) and (max-width: 820px) {
+      body {
+        gap: 10px;
+      }
+      .desert-frame {
+        width: 100%;
+        border-width: 14px;
+        border-image-slice: 24;
+      }
+      .touch-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .touch-btn {
+        padding: 12px 10px;
+        font-size: 0.95rem;
+      }
+      .touch-btn.primary {
+        grid-column: span 2;
+        padding: 15px 12px;
+        font-size: 1.08rem;
+      }
+    }
+
+    /* Landscape mobile: compact single-row bar below the canvas */
+    @media (orientation: landscape) and (max-height: 520px) and (hover: none) and (pointer: coarse) {
+      body {
+        gap: 6px;
+        padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      }
+      .desert-frame {
+        width: auto;
+        height: calc(100dvh - 76px);
+        max-width: 100%;
+        border-width: 12px;
+        border-image-slice: 24;
+      }
+      canvas {
+        width: auto;
+        height: 100%;
+      }
+      .touch-controls {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 6px;
+        padding: 6px;
+      }
+      .touch-btn {
+        padding: 7px 6px;
+        font-size: 0.78rem;
+      }
+      .touch-btn::after {
         display: none;
+      }
+      .touch-btn.primary {
+        font-size: 0.85rem;
       }
     }
   </style>
@@ -370,7 +415,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
           <path d="M0,0 L0,-40" stroke-width="11.5" stroke="url(#cactusBody)" />
           <path d="M0,-15 L-13,-15 L-13,-30" fill="none" stroke-width="8.5" stroke="url(#cactusBody)" />
           <path d="M0,-21 L13,-21 L13,-35" fill="none" stroke-width="8.5" stroke="url(#cactusBody)" />
-          <path d="M-2.5,-4 L-2.5,-37 M2.5,-4 L2.5,-37" stroke="#1e3d21" stroke-width="1.2" opacity="0.55" />
+          <path d="M-2.5,-4 L-2.5,-37 M2.5,-4 L-2.5,-37" stroke="#1e3d21" stroke-width="1.2" opacity="0.55" />
           <path d="M-3.5,-4 L-3.5,-37" stroke="#a6d687" stroke-width="1.3" opacity="0.45" />
           <g stroke="#1b3019" stroke-width="1.1">
             <line x1="-6" y1="-22" x2="-10" y2="-24" /><line x1="6" y1="-28" x2="10" y2="-30" />
@@ -516,7 +561,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
           <text id="intro-version-badge" x="26" y="15" text-anchor="middle"
                 font-family="system-ui, -apple-system, sans-serif"
                 font-weight="800" font-size="11.5" letter-spacing="0.5"
-                fill="#ffe066">v1.2</text>
+                fill="#ffe066">v1.3</text>
         </g>
 
         <!-- Tap [RED] [GREEN] or [BLUE] to Start (raised ~30px above helmet) -->
@@ -584,7 +629,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
     </div>
   </div>
 
-  <!-- On-screen Touch Controls (Portrait mobile only) -->
+  <!-- On-screen Touch Controls (Portrait & Landscape mobile) -->
   <div class="touch-controls" aria-label="Touch Controls">
     <button type="button" class="touch-btn" id="btn-slower" data-sub="-3 MPH">SLOWER</button>
     <button type="button" class="touch-btn" id="btn-faster" data-sub="+3 MPH">FASTER</button>
@@ -593,7 +638,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
     <button type="button" class="touch-btn" id="btn-mute" data-sub="SFX">MUTE</button>
   </div>
 
-  <!-- Keyboard Hint (Desktop & Landscape only) -->
+  <!-- Keyboard Hint (Desktop & Pointer) -->
   <div class="hint">
     <kbd>W</kbd> wheelie / jump arroyo &nbsp;|&nbsp;
     <kbd>A</kbd> / <kbd>→</kbd> speed up (2x pts @ 60+ MPH) &nbsp;|&nbsp;
@@ -604,7 +649,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
   </div>
 
   <script>
-    const GAME_VERSION = "v1.2"; // Update version number here
+    const GAME_VERSION = "v1.3"; // Update version number here
 
     const canvas = document.getElementById("game");
     const ctx = canvas.getContext("2d");
@@ -676,16 +721,26 @@ binary, for any purpose, commercial or non-commercial, and by any means.
     const rockGraceDuration = 3.0;
     const ARROYO_MIN_COOLDOWN = 30.0; // At most once every 30 seconds
     const SESSION_DURATION_SECONDS = 60; // 1:00 countdown per level
-    const TOTAL_LEVELS = 3;
+    const TOTAL_LEVELS = 5;
     const LEVEL_BANNER_DURATION = 2.0; // seconds
 
     const LEVEL_TERRAIN_SCALE = {
       1: 0.67, // 33% less (flatter)
       2: 1.00, // baseline hills
-      3: 1.33  // 33% more (bigger rollers)
+      3: 1.33, // 33% more (bigger rollers)
+      4: 0.67, // same flat hill height as Level 1
+      5: 1.33  // same hills as Level 3
     };
 
-    // Horizon obstacle tiers (small rock, tall rock, rattlesnake, arroyo)
+    const LEVEL_NAMES = {
+      1: "Beginner Flats",
+      2: "Rattlesnake Run",
+      3: "Nitro Hills",
+      4: "The Rock Garden",
+      5: "Scorpion Dunes"
+    };
+
+    // Horizon obstacle tiers (small rock, tall rock, rattlesnake, scorpion, arroyo)
     const ROCK_TIERS = {
       small: {
         width: 28,
@@ -715,6 +770,10 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       },
       rattlesnake: {
         width: 40,
+        requiredAngle: 0.20
+      },
+      scorpion: {
+        width: 52,
         requiredAngle: 0.20
       },
       arroyo: {
@@ -763,6 +822,75 @@ binary, for any purpose, commercial or non-commercial, and by any means.
     let clouds = [];
     let skulls = [];
     let scenicTimer = 2.0;
+
+    // Level halfway landmark (30s mark): wooden outhouse SVG sprite (rendered at ~55px tall)
+    const OUTHOUSE_TARGET_HEIGHT = 45.6 * 1.2; // 20% taller than max cactus (45.6px)
+    const outhouseSvg = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 130" width="120" height="130">
+        <!-- Sand base & tuft grass -->
+        <ellipse cx="58" cy="116" rx="50" ry="8" fill="#d99a4a" opacity="0.85"/>
+        <path d="M18,113 L14,104 M20,113 L19,102 M22,113 L26,105" stroke="#8a6534" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M90,113 L93,105 M93,113 L97,104" stroke="#8a6534" stroke-width="1.6" stroke-linecap="round"/>
+
+        <!-- Base platform -->
+        <polygon points="22,108 72,112 72,118 22,114" fill="#9c6b3d" stroke="#3b2310" stroke-width="1.8" stroke-linejoin="round"/>
+        <polygon points="72,112 96,105 96,111 72,118" fill="#7d522c" stroke="#3b2310" stroke-width="1.8" stroke-linejoin="round"/>
+
+        <!-- Right side wall (perspective) -->
+        <polygon points="71,22 92,31 92,106 71,111" fill="#8f5d32" stroke="#3b2310" stroke-width="2" stroke-linejoin="round"/>
+        <g stroke="#5c391b" stroke-width="1.1">
+          <line x1="77" y1="25" x2="77" y2="110"/>
+          <line x1="83" y1="28" x2="83" y2="108"/>
+          <line x1="88" y1="30" x2="88" y2="107"/>
+        </g>
+
+        <!-- Front wall -->
+        <polygon points="26,20 71,22 71,111 26,108" fill="#b37a45" stroke="#3b2310" stroke-width="2" stroke-linejoin="round"/>
+        <g stroke="#784d27" stroke-width="1">
+          <line x1="35" y1="21" x2="35" y2="109"/>
+          <line x1="44" y1="21" x2="44" y2="109"/>
+          <line x1="53" y1="22" x2="53" y2="110"/>
+          <line x1="62" y1="22" x2="62" y2="110"/>
+        </g>
+
+        <!-- Door frame -->
+        <rect x="31" y="34" width="35" height="72" fill="#a66e3b" stroke="#3b2310" stroke-width="2"/>
+        <rect x="29" y="31" width="39" height="5" rx="1" fill="#be8650" stroke="#3b2310" stroke-width="1.6"/>
+        <!-- Door hinges -->
+        <polygon points="31,48 38,49.5 38,51.5 31,53" fill="#4f4842" stroke="#241f1c" stroke-width="1"/>
+        <polygon points="31,88 38,89.5 38,91.5 31,93" fill="#4f4842" stroke="#241f1c" stroke-width="1"/>
+        <!-- Door handle -->
+        <rect x="59" y="69" width="3" height="10" rx="1.2" fill="#4f4842" stroke="#241f1c" stroke-width="1"/>
+
+        <!-- Yellow crescent moon cutout -->
+        <path d="M51,44 A11,11 0 1,0 59,62 A8.5,8.5 0 1,1 51,44 Z" fill="#ffd94a" stroke="#3b2310" stroke-width="1.8" stroke-linejoin="round"/>
+
+        <!-- Slanted roof -->
+        <polygon points="18,16 74,19 98,32 95,36 72,24 18,22" fill="#a66e3b" stroke="#3b2310" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="18,16 74,19 98,32 72,20" fill="#c78e56" stroke="#3b2310" stroke-width="1.5" stroke-linejoin="round"/>
+
+        <!-- Small prickly pear cactus on right -->
+        <g transform="translate(87,108)">
+          <ellipse cx="0" cy="-6" rx="5.5" ry="7.2" fill="#6b9e4b" stroke="#2e4d1e" stroke-width="1.5"/>
+          <ellipse cx="6" cy="-14" rx="4.2" ry="5.5" transform="rotate(24 6 -14)" fill="#7ab056" stroke="#2e4d1e" stroke-width="1.5"/>
+          <ellipse cx="-5" cy="-13" rx="3.2" ry="4.4" transform="rotate(-22 -5 -13)" fill="#629144" stroke="#2e4d1e" stroke-width="1.4"/>
+          <ellipse cx="5" cy="-23" rx="2.6" ry="3.4" fill="#7ab056" stroke="#2e4d1e" stroke-width="1.3"/>
+          <!-- Small yellow blooms -->
+          <circle cx="-6" cy="-17" r="1.8" fill="#ffcf33"/>
+          <circle cx="9" cy="-18" r="1.8" fill="#ffcf33"/>
+        </g>
+
+        <!-- Small pebbles -->
+        <ellipse cx="28" cy="115" rx="2.6" ry="1.6" fill="#9c8164" stroke="#3b2310" stroke-width="1"/>
+        <ellipse cx="58" cy="117" rx="2.8" ry="1.6" fill="#a88c6d" stroke="#3b2310" stroke-width="1"/>
+        <ellipse cx="78" cy="114" rx="3.8" ry="2.2" fill="#8f7458" stroke="#3b2310" stroke-width="1"/>
+      </svg>`;
+    const outhouseImg = new Image();
+    outhouseImg.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(outhouseSvg);
+
+    let outhouseLandmark = null;
+    let outhouseSpawnedThisLevel = false;
+
     let lastTime = performance.now();
 
     function formatTimer(seconds) {
@@ -793,7 +921,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       engineFilter: null,
       engineGain: null,
       jingleNodes: [],
-      introJinglePlayed: false,
       gameOverJinglePlayed: false,
       lastPopTime: 0,
       muted: false,
@@ -878,9 +1005,8 @@ binary, for any purpose, commercial or non-commercial, and by any means.
         }
       },
 
-      playIntroJingle() {
-        if (this.muted || this.introJinglePlayed || gameState !== "intro") return;
-        this.introJinglePlayed = true;
+      playLevelJingle() {
+        if (this.muted || gameState !== "playing") return;
         this.playJinglePattern([
           { t: 0.00, d: 0.14, f: 220 },
           { t: 0.16, d: 0.14, f: 277.18 },
@@ -1174,9 +1300,22 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.restore();
     }
 
+    const supportsTouchHaptics =
+      typeof navigator !== "undefined" &&
+      typeof navigator.vibrate === "function" &&
+      window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+
+    function triggerHaptic(pattern) {
+      if (!supportsTouchHaptics || audioEngine.muted) return;
+      try {
+        navigator.vibrate(pattern);
+      } catch (_) {}
+    }
+
     function triggerWheelie() {
       if (!paused && gameState === "playing" && wheelieTimer <= 0) {
         wheelieTimer = wheelieDuration;
+        triggerHaptic(15);
       }
     }
 
@@ -1209,7 +1348,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
 
     function dismissIntroAndStart() {
       if (gameState !== "intro") return;
-      audioEngine.stopJingle();
       audioEngine.unlock();
       speedMultiplier = 1.0;
       syncSpeedBonusUi();
@@ -1219,9 +1357,12 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       gameState = "playing";
       currentLevel = 1;
       levelBannerTimer = LEVEL_BANNER_DURATION;
+      audioEngine.playLevelJingle();
       terrainScale = LEVEL_TERRAIN_SCALE[1];
       targetTerrainScale = LEVEL_TERRAIN_SCALE[1];
       sessionTimeRemaining = SESSION_DURATION_SECONDS;
+      outhouseLandmark = null;
+      outhouseSpawnedThisLevel = false;
       lastTime = performance.now();
       if (introOverlay) {
         introOverlay.classList.add("hidden");
@@ -1231,7 +1372,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
 
     function startWithColor(colorKey) {
       if (gameState !== "intro") return;
-      audioEngine.stopJingle();
       selectedBikeColor = colorKey;
       applyIntroBikeColor(colorKey);
       dismissIntroAndStart();
@@ -1259,22 +1399,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
     bindStartColorControl("start-green", "green");
     bindStartColorControl("start-blue", "blue");
 
-    function armIntroJingleOnFirstGesture() {
-      const trigger = (event) => {
-        if (gameState !== "intro" || audioEngine.muted || audioEngine.introJinglePlayed) return;
-        if (event && event.target && event.target.closest && event.target.closest(".start-color-btn")) {
-          return;
-        }
-        audioEngine.playIntroJingle();
-      };
-
-      window.addEventListener("pointerdown", trigger, { capture: true, passive: true });
-      window.addEventListener("keydown", trigger, { capture: true, passive: true });
-    }
-    armIntroJingleOnFirstGesture();
-
     canvas.addEventListener("pointerdown", (event) => {
-      audioEngine.stopJingle();
       audioEngine.unlock();
       if (gameState === "gameover") {
         event.preventDefault();
@@ -1297,7 +1422,6 @@ binary, for any purpose, commercial or non-commercial, and by any means.
 
       btn.addEventListener("pointerdown", (event) => {
         event.preventDefault();
-        audioEngine.stopJingle();
         audioEngine.unlock();
         if (btn.setPointerCapture) {
           try { btn.setPointerCapture(event.pointerId); } catch (_) {}
@@ -1686,6 +1810,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       sessionTimeRemaining = SESSION_DURATION_SECONDS;
       currentLevel = 1;
       levelBannerTimer = LEVEL_BANNER_DURATION;
+      audioEngine.playLevelJingle();
       terrainScale = LEVEL_TERRAIN_SCALE[1];
       targetTerrainScale = LEVEL_TERRAIN_SCALE[1];
       activeJumpArroyo = null;
@@ -1702,8 +1827,39 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       nextObstacleWorldX = 0;
       clouds = [];
       skulls = [];
+      outhouseLandmark = null;
+      outhouseSpawnedThisLevel = false;
       scenicTimer = 2.0;
       lastTime = performance.now();
+    }
+
+    function advanceToNextLevel() {
+      if (currentLevel < TOTAL_LEVELS) {
+        currentLevel += 1;
+        sessionTimeRemaining = SESSION_DURATION_SECONDS;
+        levelBannerTimer = LEVEL_BANNER_DURATION;
+        targetTerrainScale = LEVEL_TERRAIN_SCALE[currentLevel] ?? 1.0;
+
+        outhouseLandmark = null;
+        outhouseSpawnedThisLevel = false;
+        activeJumpArroyo = null;
+        bikeJumpOffsetY = 0;
+        lastCrashObstacle = null;
+        crashPenaltyTimer = 0;
+        crashTimer = 0;
+        crashSpinAngle = 0;
+        crashOffsetX = 0;
+        crashOffsetY = 0;
+        paused = false;
+
+        const pauseBtn = document.getElementById("btn-pause");
+        if (pauseBtn) pauseBtn.textContent = "PAUSE";
+        gameState = "playing";
+        audioEngine.playLevelJingle();
+      } else {
+        gameState = "gameover";
+        audioEngine.updateEngine(false, speedMultiplier);
+      }
     }
 
     function recoverFromCrashPenalty() {
@@ -1779,6 +1935,23 @@ binary, for any purpose, commercial or non-commercial, and by any means.
         if (currentLevel === 1) {
           // Level 1: tall rocks only
           tierKey = "tall";
+        } else if (currentLevel === 4) {
+          // Level 4 (The Rock Garden): no snakes; rocks + occasional arroyo
+          if (arroyoCooldown <= 0 && Math.random() < 0.18) {
+            tierKey = "arroyo";
+            arroyoCooldown = ARROYO_MIN_COOLDOWN;
+          } else {
+            tierKey = Math.random() < 0.55 ? "tall" : "small";
+          }
+        } else if (currentLevel === 5) {
+          // Level 5 (Scorpion Dunes): same mix as Level 3, scorpion replaces rattlesnake
+          if (arroyoCooldown <= 0 && Math.random() < 0.25) {
+            tierKey = "arroyo";
+            arroyoCooldown = ARROYO_MIN_COOLDOWN;
+          } else {
+            const roll = Math.random();
+            tierKey = roll < 0.35 ? "small" : roll < 0.70 ? "tall" : "scorpion";
+          }
         } else {
           // Levels 2 & 3: small rocks, tall rocks, rattlesnakes, and arroyos
           const arroyoChance = currentLevel === 2 ? 0.18 : 0.25;
@@ -1804,8 +1977,11 @@ binary, for any purpose, commercial or non-commercial, and by any means.
         });
         obstaclesSpawned += 1;
         const baseGap = (tierKey === "arroyo" ? 410 : 320) + Math.random() * 240;
-        const jitter = currentLevel >= 2 ? 0.8 + Math.random() * 0.4 : 1.0; // ±20% on L2–L3
-        const minGap = tierKey === "arroyo" ? 340 : 240;
+        const jitter =
+          currentLevel === 4 ? 0.7 + Math.random() * 0.4 : // -30% closer to +10% further
+          (currentLevel === 2 || currentLevel === 3 || currentLevel === 5) ? 0.8 + Math.random() * 0.4 :
+          1.0;
+        const minGap = currentLevel === 4 ? (tierKey === "arroyo" ? 280 : 190) : (tierKey === "arroyo" ? 340 : 240);
         nextObstacleWorldX += Math.max(minGap, baseGap * jitter);
       }
 
@@ -1815,12 +1991,18 @@ binary, for any purpose, commercial or non-commercial, and by any means.
     window.addEventListener("keydown", (event) => {
       if (event.repeat) return;
 
-      audioEngine.stopJingle();
       audioEngine.unlock();
 
       if (event.code === "KeyM") {
         event.preventDefault();
         audioEngine.toggleMute();
+        return;
+      }
+
+      if (event.key === "!" && gameState !== "intro") {
+        event.preventDefault();
+        audioEngine.stopJingle();
+        advanceToNextLevel();
         return;
       }
 
@@ -2436,6 +2618,138 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.restore();
     }
 
+    function drawScorpionObstacle(x, groundY, seed) {
+      const t = performance.now() * 0.001;
+      const tailBob = Math.sin(t * 7 + seed) * 2.4;
+      const pincherSnap = Math.sin(t * 10 + seed * 1.3) * 0.18;
+
+      ctx.save();
+      ctx.translate(x, groundY + 4);
+
+      // Ground shadow
+      ctx.fillStyle = "rgba(65, 32, 4, 0.30)";
+      ctx.beginPath();
+      ctx.ellipse(0, 1, 26, 5.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Back legs (4 pairs angled along body)
+      ctx.strokeStyle = "#3b2314";
+      ctx.lineWidth = 2.0;
+      ctx.lineCap = "round";
+      for (let i = 0; i < 4; i++) {
+        const lx = -10 + i * 7;
+        const wiggle = Math.sin(t * 14 + seed + i * 1.1) * 1.2;
+        ctx.beginPath();
+        ctx.moveTo(lx, -5);
+        ctx.lineTo(lx - 4, -9 + wiggle);
+        ctx.lineTo(lx - 8, -1);
+        ctx.stroke();
+      }
+
+      // Segmented arched tail + stinger curving forward over the back
+      ctx.save();
+      ctx.strokeStyle = "#4d2c16";
+      ctx.lineWidth = 5.4;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(14, -7);
+      ctx.quadraticCurveTo(28, -14, 24 + tailBob * 0.4, -27);
+      ctx.quadraticCurveTo(18, -36 + tailBob, 6, -31 + tailBob);
+      ctx.stroke();
+
+      // Lighter top highlight along tail
+      ctx.strokeStyle = "#8a5630";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(15, -8);
+      ctx.quadraticCurveTo(26, -15, 22 + tailBob * 0.4, -26);
+      ctx.quadraticCurveTo(17, -34 + tailBob, 7, -30 + tailBob);
+      ctx.stroke();
+
+      // Stinger bulb & sharp tip
+      const sx = 6;
+      const sy = -31 + tailBob;
+      ctx.fillStyle = "#c9973e";
+      ctx.strokeStyle = "#2b160a";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(sx, sy, 4.2, 3.0, -0.35, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.strokeStyle = "#1c0e06";
+      ctx.lineWidth = 2.1;
+      ctx.beginPath();
+      ctx.moveTo(sx - 3, sy + 1);
+      ctx.quadraticCurveTo(sx - 9, sy + 3, sx - 10, sy + 8);
+      ctx.stroke();
+      ctx.restore();
+
+      // Segmented dark body (longer aspect ratio than rattlesnake)
+      ctx.fillStyle = "#3d2212";
+      ctx.strokeStyle = "#1e0f07";
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.ellipse(0, -6.5, 17, 5.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Carapace highlights
+      ctx.strokeStyle = "#7a4b29";
+      ctx.lineWidth = 1.1;
+      for (let i = -8; i <= 8; i += 6) {
+        ctx.beginPath();
+        ctx.moveTo(i, -11);
+        ctx.lineTo(i - 2, -2);
+        ctx.stroke();
+      }
+
+      // Front pincer arm (facing left toward approaching bike)
+      ctx.save();
+      ctx.translate(-14, -7);
+      ctx.strokeStyle = "#4d2c16";
+      ctx.lineWidth = 3.6;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(-9, -6);
+      ctx.lineTo(-15, -3);
+      ctx.stroke();
+
+      // Animated upper & lower pincers
+      ctx.translate(-15, -3);
+      ctx.fillStyle = "#6e3f20";
+      ctx.strokeStyle = "#1f1008";
+      ctx.lineWidth = 1.1;
+
+      ctx.save();
+      ctx.rotate(-0.22 - pincherSnap);
+      ctx.beginPath();
+      ctx.ellipse(-4.5, -2, 5.8, 2.3, -0.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.rotate(0.22 + pincherSnap);
+      ctx.beginPath();
+      ctx.ellipse(-4.5, 2, 5.8, 2.3, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+      ctx.restore();
+
+      // Bright yellow eyes
+      ctx.fillStyle = "#ffe600";
+      ctx.beginPath();
+      ctx.arc(-13.5, -8.5, 1.5, 0, Math.PI * 2);
+      ctx.arc(-10.5, -9.2, 1.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
     function drawRockFormation(centerX, baseY, side, seed) {
       const dir = side === "left" ? -1 : 1;
       const palette = ROCK_TIERS.small.palette;
@@ -2470,6 +2784,10 @@ binary, for any purpose, commercial or non-commercial, and by any means.
 
         if (obs.tier === "rattlesnake") {
           drawRattlesnakeObstacle(screenX, groundY, obs.seed);
+          continue;
+        }
+        if (obs.tier === "scorpion") {
+          drawScorpionObstacle(screenX, groundY, obs.seed);
           continue;
         }
 
@@ -2723,6 +3041,75 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.restore();
     }
 
+    function drawYuccaPlant(x, baseY, height, seed) {
+      const s = height / 22;
+
+      ctx.save();
+      ctx.translate(x, baseY);
+      ctx.scale(s, s);
+
+      // Ground shadow
+      ctx.fillStyle = "rgba(58, 28, 4, 0.26)";
+      ctx.beginPath();
+      ctx.ellipse(0, 1.5, 11, 2.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Fan of stiff sword-like yucca blades
+      const blades = [
+        { ang: -1.15, len: 13 },
+        { ang: -0.78, len: 16 },
+        { ang: -0.40, len: 18 },
+        { ang: -0.05, len: 19 },
+        { ang:  0.32, len: 18 },
+        { ang:  0.72, len: 16 },
+        { ang:  1.12, len: 13 }
+      ];
+      for (let i = 0; i < blades.length; i++) {
+        const b = blades[i];
+        const jitter = (seededRandom(seed + i * 3.7) - 0.5) * 0.1;
+        const a = b.ang + jitter;
+        const tipX = Math.sin(a) * b.len;
+        const tipY = -Math.cos(a) * b.len - 2;
+        ctx.fillStyle = i % 2 === 0 ? "#4e7c3e" : "#6a964e";
+        ctx.strokeStyle = "#263f1e";
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(-2.1, -1);
+        ctx.lineTo(tipX, tipY);
+        ctx.lineTo(2.1, -1);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Central woody flower stalk & creamy blooms
+      ctx.strokeStyle = "#6e5638";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(0, -4);
+      ctx.lineTo(0, -28);
+      ctx.stroke();
+
+      ctx.fillStyle = "#f7f1dc";
+      ctx.strokeStyle = "#b5a682";
+      ctx.lineWidth = 0.6;
+      const blooms = [
+        { bx: -2.2, by: -26, r: 2.0 },
+        { bx:  2.2, by: -25, r: 2.0 },
+        { bx: -1.8, by: -22, r: 1.9 },
+        { bx:  1.8, by: -21, r: 1.9 },
+        { bx:  0.0, by: -29, r: 2.1 }
+      ];
+      for (const fl of blooms) {
+        ctx.beginPath();
+        ctx.arc(fl.bx, fl.by, fl.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
     function drawCacti() {
       const spacing = 110;
       const startIndex = Math.floor(scrollOffset / spacing);
@@ -2740,12 +3127,19 @@ binary, for any purpose, commercial or non-commercial, and by any means.
         const depthFactor = Math.abs(Math.cos(i * 7.3));
         const baseY = minBaseY + depthFactor * Math.max(0, maxBaseY - minBaseY);
 
+        const depthBoost = baseY >= LOGICAL_HEIGHT - 15 ? 1.25 : 1.0;
+
         if (Math.abs(i) % 10 === 0) {
-          const pearHeight = (26.4 * 2) / 3; // ~17.6px (2/3 of smallest saguaro)
-          drawPricklyPear(screenX, baseY, pearHeight, i * 13.7);
+          if (currentLevel === 5) {
+            const yuccaHeight = 26.4 * depthBoost;
+            drawYuccaPlant(screenX, baseY, yuccaHeight, i * 13.7);
+          } else {
+            const pearHeight = ((26.4 * 2) / 3) * depthBoost;
+            drawPricklyPear(screenX, baseY, pearHeight, i * 13.7);
+          }
         } else {
           const armStyle = Math.abs(i) % 3;
-          drawSingleCactus(screenX, baseY, height, armStyle, i * 13.7);
+          drawSingleCactus(screenX, baseY, height * depthBoost, armStyle, i * 13.7);
         }
 
         if (seededRandom(i * 17.13) < 0.30) {
@@ -2756,6 +3150,19 @@ binary, for any purpose, commercial or non-commercial, and by any means.
           drawRockFormation(screenX, rockBaseY, side, i);
         }
       }
+    }
+
+    function drawOuthouseLandmark() {
+      if (!outhouseLandmark || !outhouseImg.complete) return;
+      const screenX = outhouseLandmark.worldX - scrollOffset;
+      if (screenX < -100 || screenX > LOGICAL_WIDTH + 100) {
+        if (screenX < -100) outhouseLandmark = null;
+        return;
+      }
+
+      const drawH = OUTHOUSE_TARGET_HEIGHT;
+      const drawW = drawH * (120 / 130); // preserve SVG aspect ratio
+      ctx.drawImage(outhouseImg, screenX - drawW / 2, outhouseLandmark.baseY - drawH, drawW, drawH);
     }
 
     function drawTerrain() {
@@ -3235,6 +3642,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
               gameState = "tumbling";
               crashTimer = 0;
               audioEngine.playCrash();
+              triggerHaptic([40, 30, 80]);
               return;
             }
           }
@@ -3258,6 +3666,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
             gameState = "tumbling";
             crashTimer = 0;
             audioEngine.playCrash();
+            triggerHaptic([40, 30, 80]);
             return;
           }
         }
@@ -3315,15 +3724,28 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       ctx.fillStyle = "rgba(0, 0, 0, 0.38)";
       ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
 
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      // Main title: LEVEL #
       ctx.fillStyle = "#ffe066";
       ctx.strokeStyle = "#3a0b15";
       ctx.lineWidth = 4;
       ctx.font = "800 54px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
       const label = `LEVEL ${currentLevel}`;
-      ctx.strokeText(label, LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2);
-      ctx.fillText(label, LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2);
+      ctx.strokeText(label, LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2 - 14);
+      ctx.fillText(label, LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2 - 14);
+
+      // Subtitle: Level Name
+      const levelName = LEVEL_NAMES[currentLevel] || "";
+      if (levelName) {
+        ctx.fillStyle = "#fff5e6";
+        ctx.strokeStyle = "#3a0b15";
+        ctx.lineWidth = 3;
+        ctx.font = "700 28px system-ui, sans-serif";
+        ctx.strokeText(levelName, LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2 + 28);
+        ctx.fillText(levelName, LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2 + 28);
+      }
 
       ctx.restore();
     }
@@ -3514,6 +3936,7 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       drawDistantRidges();
       drawTerrain();
       drawCacti();
+      drawOuthouseLandmark();
       drawCowSkulls();
       drawHorizonRockObstacles();
       drawDirtBike(bikePose);
@@ -3542,7 +3965,10 @@ binary, for any purpose, commercial or non-commercial, and by any means.
             currentLevel += 1;
             sessionTimeRemaining = SESSION_DURATION_SECONDS;
             levelBannerTimer = LEVEL_BANNER_DURATION;
+            audioEngine.playLevelJingle();
             targetTerrainScale = LEVEL_TERRAIN_SCALE[currentLevel] ?? 1.0;
+            outhouseLandmark = null;
+            outhouseSpawnedThisLevel = false;
             lastCrashObstacle = null;
             crashPenaltyTimer = 0;
             crashTimer = 0;
@@ -3565,6 +3991,19 @@ binary, for any purpose, commercial or non-commercial, and by any means.
       if (gameState === "playing" && !paused) {
         if (levelBannerTimer > 0) {
           levelBannerTimer = Math.max(0, levelBannerTimer - dt);
+        }
+
+        // Spawn the outhouse landmark once per level at the 30s mark
+        if (!outhouseSpawnedThisLevel && sessionTimeRemaining <= SESSION_DURATION_SECONDS / 2) {
+          outhouseSpawnedThisLevel = true;
+          const spawnWorldX = scrollOffset + LOGICAL_WIDTH + 60;
+          const surfaceY = getTerrainHeight(spawnWorldX);
+          const minBaseY = surfaceY + OUTHOUSE_TARGET_HEIGHT + 8;
+          const maxBaseY = LOGICAL_HEIGHT - 10;
+          outhouseLandmark = {
+            worldX: spawnWorldX,
+            baseY: Math.min(maxBaseY, minBaseY + 18)
+          };
         }
 
         if (graceTimer > 0) {
